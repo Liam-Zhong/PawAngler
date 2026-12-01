@@ -43,7 +43,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.13'
-          
+          cache-read-only: false
+
       - name: Restore persistent release keystore
         shell: bash
         run: |
@@ -69,7 +70,7 @@ jobs:
           echo "Building PawAngler"
           echo "Version code: $CI_VERSION_CODE"
 
-          gradle --no-daemon --stacktrace clean assembleRelease \
+          gradle --no-daemon --stacktrace assembleRelease \
             -PrequireReleaseSigning=true \
             -PciVersionCode="$CI_VERSION_CODE"
 
