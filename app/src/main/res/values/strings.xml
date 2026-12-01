@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PawAngler</string>
+    <string name="app_full_name">PawAngler: 爪爪钓客</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="action_close">Close</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_share">Share</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_restore">Restore</string>
+    <string name="cd_back">Back</string>
+    <string name="list_sep">,\u0020</string>
+    <string name="quality_standard">Standard</string>
+    <string name="quality_uncommon">Uncommon</string>
+    <string name="quality_rare">Rare</string>
+    <string name="quality_epic">Epic</string>
+    <string name="quality_legendary">Legendary</string>
+    <string name="loc_boulder">Boulder</string>
+    <string name="loc_dock">Dock</string>
+    <string name="loc_ice_hole">Ice Hole</string>
+    <string name="loc_midstream">Midstream</string>
+    <string name="loc_pond">Pond</string>
+    <string name="loc_river_bend">River Bend</string>
+    <string name="loc_riverside">Riverside</string>
+    <string name="loc_wreckage">Wreckage</string>
+    <string name="season_spring">Spring</string>
+    <string name="season_summer">Summer</string>
+    <string name="season_autumn">Autumn</string>
+    <string name="season_winter">Winter</string>
+    <string name="weather_foggy">Foggy</string>
+    <string name="weather_heavy_rain">Heavy Rain</string>
+    <string name="weather_heavy_snow">Heavy Snow</string>
+    <string name="weather_light_rain">Light Rain</string>
+    <string name="weather_light_snow">Light Snow</string>
+    <string name="weather_meteor_shower">Meteor Shower</string>
+    <string name="weather_sunny">Sunny</string>
+    <string name="time_dawn">Dawn</string>
+    <string name="time_morning">Morning</string>
+    <string name="time_afternoon">Afternoon</string>
+    <string name="time_dusk">Dusk</string>
+    <string name="time_night">Night</string>
+    <string name="time_after_midnight">After Midnight</string>
+    <string name="rod_lure">Lure</string>
+    <string name="rod_pond">Pond</string>
+    <string name="rod_simple">Simple</string>
+    <string name="gear_light">Light</string>
+    <string name="gear_heavy">Heavy</string>
+    <string name="status_all">All</string>
+    <string name="status_complete">Complete</string>
+    <string name="status_incomplete">Incomplete</string>
+    <string name="status_starred">Followed</string>
+    <string name="cd_view_stats">View collection stats</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_exit_search">Exit search</string>
+    <string name="cd_sort">Sort</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_clear_query">Clear search</string>
+    <string name="search_hint">Search by name or pinyin</string>
+    <string name="sort_alphabet">Alphabetical</string>
+    <string name="sort_fight">Fight difficulty</string>
+    <string name="sort_game">In-game order</string>
+    <string name="sort_fight_desc">Reverse (hardest first)</string>
+    <string name="load_failed">Couldn\'t load data</string>
+    <string name="detail_empty">Select a fish to see details</string>
+    <string name="fish_cd" formatted="true">%1$s, %2$d/%3$d qualities collected</string>
+    <string name="fish_cd_complete">, complete</string>
+    <string name="fish_cd_starred">, followed</string>
+    <string name="msg_all_collected" formatted="true">Marked every quality of “%1$s” as collected</string>
+    <string name="msg_cleared" formatted="true">Cleared the collection for “%1$s”</string>
+    <string name="msg_no_progress">No collection progress yet</string>
+    <string name="msg_restored">Restored from backup</string>
+    <string name="msg_reset_done">Collection progress reset</string>
+    <string name="msg_backup_exported">Backup exported</string>
+    <string name="msg_export_failed">Export failed. Try another location.</string>
+    <string name="msg_restore_failed" formatted="true">Couldn\'t restore: %1$s</string>
+    <string name="reason_not_backup">not a PawAngler backup file</string>
+    <string name="reason_unsupported">unsupported backup version</string>
+    <string name="reason_unreadable">the file couldn\'t be read</string>
+    <string name="detail_new">New</string>
+    <string name="detail_progress" formatted="true">%1$d / %2$d collected · Fight Lv.%3$d</string>
+    <string name="cd_unfollow">Unfollow</string>
+    <string name="cd_follow">Follow</string>
+    <string name="detail_aliases_show">Quality aliases &amp; notes</string>
+    <string name="detail_aliases_hide">Hide quality aliases</string>
+    <string name="info_time">Time</string>
+    <string name="info_weather">Weather</string>
+    <string name="info_season">Season</string>
+    <string name="info_rod">Rod</string>
+    <string name="info_gear">Gear</string>
+    <string name="action_collect_all">Collect all</string>
+    <string name="action_clear_collection">Clear collection</string>
+    <string name="section_fight" formatted="true">Fight Lv.%1$d</string>
+    <string name="section_tab" formatted="true">Tab %1$d</string>
+    <string name="section_other">Other</string>
+    <string name="facet_conditions">Season · Time · Weather</string>
+    <string name="facet_location">Location</string>
+    <string name="facet_gear">Rods &amp; gear</string>
+    <string name="facet_status">Status</string>
+    <string name="facet_clear_all">Clear all</string>
+    <string name="cd_filter">Filter</string>
+    <string name="cd_filter_close">Close filters</string>
+    <string name="cd_remove" formatted="true">Remove %1$s</string>
+    <string name="filter_showing" formatted="true">Showing %1$d</string>
+    <string name="filter_hint">Tick the game\'s current season, time and weather to see what you can catch right now.</string>
+    <string name="empty_search" formatted="true">No results for “%1$s”</string>
+    <string name="empty_filters">No fish match these filters</string>
+    <string name="empty_none_complete">No fish completed yet</string>
+    <string name="empty_all_complete">Every fish is complete</string>
+    <string name="empty_none_starred">No followed fish yet. Tap the star in a fish\'s details to follow it.</string>
+    <string name="empty_relax">Try loosening the filters</string>
+    <string name="empty_clear">Clear filters</string>
+    <string name="stats_title">Collection stats</string>
+    <string name="stats_qualities" formatted="true">%1$d / %2$d qualities</string>
+    <string name="stats_per_quality">By quality</string>
+    <string name="stats_near">One quality away</string>
+    <string name="stats_missing" formatted="true">Missing %1$s</string>
+    <string name="stats_by_season">By season</string>
+    <string name="stats_by_location">By location</string>
+    <string name="share_title">Share card</string>
+    <string name="cd_share_preview">Share card preview</string>
+    <string name="share_subtitle">My fishing collection</string>
+    <string name="share_caught">Qualities caught</string>
+    <string name="share_total" formatted="true">/ %1$d qualities</string>
+    <string name="share_complete_line" formatted="true">%1$d/%2$d species complete · %3$d species caught</string>
+    <string name="share_by_quality">Collection by quality</string>
+    <string name="share_top">Highest fight level so far</string>
+    <string name="share_none">No collection yet</string>
+    <string name="share_no_image">No local image</string>
+    <string name="share_fight" formatted="true">Fight Lv.%1$d/6</string>
+    <string name="share_best_quality">Best quality\u0020</string>
+    <string name="share_footer">PawAngler · personal collection log</string>
+    <string name="share_chooser">Share my PawAngler collection</string>
+    <string name="reset_title">Reset collection progress?</string>
+    <string name="reset_body" formatted="true">This clears the collection records of all %1$d fish (your follow list is kept). You can undo it right away from the snackbar.</string>
+    <string name="restore_title">Restore this backup?</string>
+    <string name="restore_summary" formatted="true">The backup contains %1$d collected qualities and %2$d followed fish</string>
+    <string name="restore_ignored" formatted="true">\u0020(%1$d unrecognized items ignored)</string>
+    <string name="restore_replace" formatted="true">.\n\nRestoring replaces your current %1$d collected qualities and your follow list. You can undo it from the snackbar afterwards.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_sum">Theme, colors and language</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_display_sum">Card size, grid and sorting</string>
+    <string name="settings_behavior">Behavior</string>
+    <string name="settings_behavior_sum">Search, haptics and quick scrolling</string>
+    <string name="settings_data">Data &amp; sharing</string>
+    <string name="settings_data_sum">Backup, restore, share card and reset</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_sum">Version, credits and open-source licenses</string>
+    <string name="cat_app">App</string>
+    <string name="pref_selected" formatted="true">Selected: %1$s</string>
+    <string name="pref_theme">Theme</string>
+    <string name="dialog_choose_theme">Choose theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="pref_pure_black">Pure black dark theme</string>
+    <string name="pref_pure_black_sum">Use true black backgrounds in dark mode (saves power on OLED screens)</string>
+    <string name="pref_dynamic">Dynamic colors</string>
+    <string name="pref_dynamic_sum">Use colors from your wallpaper</string>
+    <string name="pref_dynamic_unsupported">Requires Android 12 or newer</string>
+    <string name="pref_language">Language</string>
+    <string name="dialog_choose_language">Choose language</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="cat_cards">Fish cards</string>
+    <string name="pref_card_size">Card size</string>
+    <string name="dialog_choose_card_size">Choose card size</string>
+    <string name="card_compact">Compact</string>
+    <string name="card_standard">Standard</string>
+    <string name="card_large">Large</string>
+    <string name="pref_show_dots">Show collection dots</string>
+    <string name="pref_show_dots_sum">Show the five quality dots on every card</string>
+    <string name="pref_grayscale">Gray out unfinished fish</string>
+    <string name="pref_grayscale_sum">Fish appear in full color once all five qualities are collected</string>
+    <string name="cat_sorting">Sorting</string>
+    <string name="pref_sort">Sort order</string>
+    <string name="dialog_choose_sort">Choose sort order</string>
+    <string name="pref_fight_desc">Hardest fights first</string>
+    <string name="pref_fight_desc_sum">Applies when sorting by fight difficulty</string>
+    <string name="pref_start_search">Start in search mode</string>
+    <string name="pref_start_search_sum">Open the search field when the app launches</string>
+    <string name="pref_alphabet_index">Quick-scroll index</string>
+    <string name="pref_alphabet_index_sum">Show a side index while scrolling the list</string>
+    <string name="pref_haptics">Haptic feedback</string>
+    <string name="pref_haptics_sum">Vibrate lightly when using the index and the filter button</string>
+    <string name="cat_backup">Backup</string>
+    <string name="pref_export">Export backup</string>
+    <string name="pref_export_sum">Save your progress and follow list to a JSON file</string>
+    <string name="pref_restore">Restore from backup</string>
+    <string name="pref_restore_sum">Replace current progress with a backup file</string>
+    <string name="pref_last_backup" formatted="true">Last backup: %1$s</string>
+    <string name="pref_never_backup">No backup yet</string>
+    <string name="backup_privacy">Backups are plain JSON files that you keep yourself. No account is needed and nothing is uploaded.</string>
+    <string name="cat_share">Share</string>
+    <string name="pref_share_card">Share card</string>
+    <string name="pref_share_card_sum">Create an image of your collection progress</string>
+    <string name="cat_reset">Reset</string>
+    <string name="pref_reset">Reset collection progress</string>
+    <string name="pref_reset_sum">Clear all collection records (the follow list is kept)</string>
+    <string name="about_version" formatted="true">Version %1$s</string>
+    <string name="about_author">Author</string>
+    <string name="about_author_sum">Tuffy</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_disclaimer_title">Disclaimer</string>
+    <string name="about_description">An unofficial fishing collection guide for Party Animals. Track every quality of every fish, filter by season, time, weather and spot, and share your progress.</string>
+    <string name="about_disclaimer">Party Animals and its names, characters, art and other assets belong to their respective owners. Fish data may differ from the latest game version and is for reference only.</string>
+    <string name="about_privacy">The app collects and uploads no personal data. Progress and settings stay on your device, and backup files are yours to keep.</string>
+    <string name="about_credits">Game assets</string>
+    <string name="about_credits_sum">Fish data, pictures and icons come from the official game Party Animals. Tap to open its Steam page.</string>
+    <string name="about_licenses">Open-source licenses</string>
+    <string name="about_licenses_sum">Libraries used by PawAngler</string>
+    <string name="licenses_title">Open-source licenses</string>
+    <string name="licenses_search">Search libraries</string>
+    <string name="licenses_none">No matching libraries</string>
+    <string name="licenses_footer">Settings layout inspired by Aegis Authenticator (GPL-3.0). No Aegis code is included.</string>
+    <string name="group_active_time">Active time</string>
+    <string name="group_active_spot">Active spot</string>
+    <string name="group_active_weather">Active weather</string>
+    <string name="group_rod_gear">Rod &amp; gear</string>
+    <string name="lore_more">More</string>
+    <string name="lore_less">Less</string>
+    <string name="cat_filtering">Filtering</string>
+    <string name="cat_general">General</string>
+    <string name="pref_live_filter">Live filter</string>
+    <string name="pref_live_filter_sum">Locks the Time filter to the game\'s current phase (a game day is one real hour, split into six 10-minute phases) and starts with Incomplete selected</string>
+    <string name="live_banner">Live filter: it\'s %1$s now, changing in %2$d min</string>
+    <string name="stats_tap_hint">Tap a percentage to see the exact numbers</string>
+    <string name="stats_show_numbers">Show exact numbers</string>
+</resources>

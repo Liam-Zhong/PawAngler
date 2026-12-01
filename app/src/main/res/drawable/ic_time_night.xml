@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Condition icon "time_night": single path, normalized to a padded square so every icon has the same optical size. Tinted by the UI. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="266.80"
+    android:viewportHeight="266.80">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M208.73,117.74 C212,116.06 215.64,113.6 218.72,111.25 C226.38,105.67 230.06,99.83 236.28,103.69 C239.53,105.96 240.52,110.26 240.58,114.05 C242.06,145.91 228.13,176.74 204.46,197.67 C135.59,259.25 24.74,209.3 25.19,116.58 C25.32,57.01 75.37,7.55 135.37,9.74 C139.76,9.67 145.11,11.12 146.49,15.77 C147.82,20.01 144.58,24.3 141.64,27.23 C126.2,43.03 121.18,67.65 129.7,88.07 C142.11,118.33 179.15,133.74 208.64,117.79 L208.73,117.75 Z" />
+</vector>

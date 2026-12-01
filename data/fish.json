@@ -1,0 +1,3636 @@
+[
+ {
+  "id": "seven_stars",
+  "name": {
+   "zh-CN": "七星刀",
+   "en": "Seven Stars"
+  },
+  "description": {
+   "zh-CN": "这种鱼几乎不摆尾，而是靠腹鳍的波动推进。常在阴影中安静地捕猎，以身侧斑点迷惑敌人。出手迅捷，不留反应时间。",
+   "en": "This fish barely uses its tail to swim, instead propelling itself with waves along its anal fin. It hunts quietly in the shadows, using the spots along its body to confuse enemies. Striking with extreme speed, it leaves no time to react."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "pond"
+  ],
+  "fight": 2,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "qi xing dao",
+  "description_en_source": "site"
+ },
+ {
+  "id": "unknown_fossil",
+  "name": {
+   "zh-CN": "不明化石",
+   "en": "Unknown Fossil"
+  },
+  "description": {
+   "zh-CN": "某种未知生物的化石。",
+   "en": "The fossil of some unknown creature."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 5,
+  "locations": [
+   "wreckage"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 5,
+   "uncommon": 12,
+   "rare": 28,
+   "epic": 69,
+   "legendary": 184
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "bu ming hua shi",
+  "description_en_source": "site"
+ },
+ {
+  "id": "unknown_device",
+  "name": {
+   "zh-CN": "不明的机械",
+   "en": "Unknown Device"
+  },
+  "description": {
+   "zh-CN": "你想前往过去，还是回到未来？",
+   "en": "Do you want to travel to the past, or go back to the future?"
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 5,
+  "locations": [
+   "wreckage"
+  ],
+  "times": [
+   "after_midnight",
+   "morning"
+  ],
+  "weather": [
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 5,
+   "uncommon": 12,
+   "rare": 28,
+   "epic": 69,
+   "legendary": 184
+  },
+  "rarity_names_zh": {
+   "standard": "远古晶石",
+   "uncommon": "原始骨刀",
+   "rare": "冰封橡果",
+   "epic": "剑齿虎头骨",
+   "legendary": "不明的机械"
+  },
+  "rarity_descriptions_zh": {
+   "standard": "看起来曾是某对爱侣的信物。",
+   "uncommon": "这把刀似乎曾归属于一只独眼鼬。",
+   "rare": "某只松鼠无法割舍的执念。",
+   "epic": "据说生前曾与猛犸象和树懒共同生活。",
+   "legendary": "你想前往过去，还是回到未来？"
+  },
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "bu ming de ji xie",
+  "description_en_source": "site"
+ },
+ {
+  "id": "janitor_fish",
+  "name": {
+   "zh-CN": "保洁鱼",
+   "en": "Janitor Fish"
+  },
+  "description": {
+   "zh-CN": "对居住环境的清洁要求极高，每天夜里都在河湾附近，用自己的身体摩擦清洁河底的岩石，久而久之就染上了河底岩石的颜色。如果和发财鲤一起生活，就可能摩擦出现稀少的金色鳞片。",
+   "en": "A fish with extremely high standards for cleanliness in its environment. It spends its nights rubbing against the riverbed rocks around the river bend, gradually taking on their color. If it lives alongside the Fortune Carp, rare golden scales may appear from the rubbing."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "bao jie yu",
+  "description_en_source": "site"
+ },
+ {
+  "id": "lightspot_fish",
+  "name": {
+   "zh-CN": "光斑鱼",
+   "en": "Lightspot Fish"
+  },
+  "description": {
+   "zh-CN": "一种喜欢模仿水底波纹的鱼类。在极光、日食出现期间出生的个体身体上会有罕见的异色波纹。白天常在河中央游弋。",
+   "en": "A type of fish that loves mimicking ripples on the water's surface. Individuals born during auroras or solar eclipses may have rare, uniquely colored patterns on their bodies. They often swim in the midstream during the day."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "riverside",
+   "dock",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "guang ban yu",
+  "description_en_source": "site"
+ },
+ {
+  "id": "glacial_sturgeon",
+  "name": {
+   "zh-CN": "冰河鲟",
+   "en": "Glacial Sturgeon"
+  },
+  "description": {
+   "zh-CN": "当冰川遇上岩浆时，刺骨的冰川中会诞生的鱼类。部分个体几乎完全由蓝冰构成。常在夜晚出没于沉船地带。",
+   "en": "A fish born when glaciers meet lava, emerging from the bone-chilling ice. Some individuals are almost entirely made of blue ice. Often spotted around the shipwreck at night."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "boulder",
+   "wreckage",
+   "midstream"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "bing he xun",
+  "description_en_source": "site"
+ },
+ {
+  "id": "icicle_fish",
+  "name": {
+   "zh-CN": "冰溜子鱼",
+   "en": "Icicle Fish"
+  },
+  "description": {
+   "zh-CN": "会把脑袋探出水面，饮用冰溜子融化滴落的水。据说最罕见的个体会把自己伪装成冰溜子，这样喝水时不会被冰溜子发现。",
+   "en": "Often poked its head above the surface to drink water dripping from melting icicles. It's said the rarest individuals even disguised themselves as icicles, so they wouldn't be noticed by the real ones while drinking."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 4,
+  "locations": [
+   "boulder",
+   "midstream"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 4,
+   "uncommon": 9,
+   "rare": 22,
+   "epic": 54,
+   "legendary": 144
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "bing liu zi yu",
+  "description_en_source": "site"
+ },
+ {
+  "id": "blade_fish",
+  "name": {
+   "zh-CN": "刃鱼",
+   "en": "Blade Fish"
+  },
+  "description": {
+   "zh-CN": "身体薄如刀刃，流线型的身体让它速度极快。它有一个特别的癖好：喜欢和水面掠过的海鸟比拼速度。虽然胜率高达 0%，但它从不服输，直到某天它因为冲得太猛，直接飞进了路过渔船的平底锅里。",
+   "en": "Body as thin as a razor blade, its streamlined shape allows it to move at incredible speeds. It has a peculiar hobby: racing seabirds skimming across the water's surface. Despite maintaining an impressive 0% win rate, it never backs down. That is, until one day it charged forward a little too hard and flew straight into the frying pan of a passing fishing boat."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "pond"
+  ],
+  "fight": 3,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "afternoon",
+   "night"
+  ],
+  "weather": [
+   "light_rain",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 16,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "ren yu",
+  "description_en_source": "site"
+ },
+ {
+  "id": "stego_fish",
+  "name": {
+   "zh-CN": "剑龙鱼",
+   "en": "Stego Fish"
+  },
+  "description": {
+   "zh-CN": "据说恐龙并未完全灭绝。它们最后的一个族群跳入海中，想方设法存活了下来，最终演化成了适应水底生活的模样。虽然体型变小，但背上那排骨板依然倔强地挺立着，证明着它们曾经的霸主身份。",
+   "en": "Rumor has it dinosaurs didn't fully go extinct. Their last tribe plunged into the sea and managed to survive, evolving into this underwater form. They shrank, but those stubborn dorsal plates remain standing, a testament to their past dominance."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 6,
+  "locations": [
+   "midstream"
+  ],
+  "times": [
+   "after_midnight",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "light_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 6,
+   "uncommon": 13,
+   "rare": 31,
+   "epic": 75,
+   "legendary": 203
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "jian long yu",
+  "description_en_source": "site"
+ },
+ {
+  "id": "snob_fish",
+  "name": {
+   "zh-CN": "势利眼",
+   "en": "Snob Fish"
+  },
+  "description": {
+   "zh-CN": "总是一副抬着下巴看人的傲慢面孔，毕生追求就是跻身上流社会。极少数真正爬上顶层的“成功鱼士”便极尽奢华地用黄金装点自己，誓要彻底与贫穷划清界限。",
+   "en": "Always looking down its nose at everyone, its lifelong goal is to join high society. The very few \"successful\" ones who reach the top cover themselves in gold, determined to cut ties with poverty for good."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "pond"
+  ],
+  "fight": 2,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "dawn",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "shi li yan",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "glam_loach",
+  "name": {
+   "zh-CN": "华丽鳅",
+   "en": "Glam Loach"
+  },
+  "description": {
+   "zh-CN": "每天要花五个小时打理身上的条纹，只因它们确信自己是斑马的远房亲戚。如果条纹不对称，会焦虑得游不动路。",
+   "en": "It spends five hours a day grooming its stripes, convinced it is a distant relative of the zebra. If the stripes aren't symmetrical, it becomes too anxious to swim."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "dawn",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "light_rain"
+  ],
+  "seasons": [
+   "spring"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "hua li qiu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "fortune_carp",
+  "name": {
+   "zh-CN": "发财鲤",
+   "en": "Fortune Carp"
+  },
+  "description": {
+   "zh-CN": "据说能带来财运的鲤鱼，白天常在河湾出没。",
+   "en": "A carp said to bring good fortune. It is often found around the river bend during the day."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 4,
+  "locations": [
+   "riverside",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 4,
+   "uncommon": 9,
+   "rare": 22,
+   "epic": 54,
+   "legendary": 144
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "fa cai li",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "ghillie_fish",
+  "name": {
+   "zh-CN": "吉利鱼",
+   "en": "Ghillie Fish"
+  },
+  "description": {
+   "zh-CN": "这个族群错把\"吉利服\"当成了最顶尖的潮流单品，其中更有走火入魔的个体为了硬凹造型，连眼睛都不愿露出。如果你在钓起一团水草时感觉它在疯狂挣扎，别怀疑，你抓到了一个正在走秀的时尚受害者。",
+   "en": "This school mistook the ghillie suit for the hottest fashion item around, and some extreme individuals refuse to even show their eyes just to keep the look. If the clump of weeds you reel in seems to be struggling wildly, don't doubt it: you've caught a fashion victim mid-runway."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 4,
+  "locations": [
+   "riverside",
+   "river_bend"
+  ],
+  "times": [
+   "dawn",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "light_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 4,
+   "uncommon": 9,
+   "rare": 22,
+   "epic": 54,
+   "legendary": 144
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "ji li yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "dopey_catfish",
+  "name": {
+   "zh-CN": "呆呆鲶",
+   "en": "Dopey Catfish"
+  },
+  "description": {
+   "zh-CN": "呆头呆脑的表象之下，其实已经参透了宇宙的真谛。外界再也无法窥见它们心中的真实想法。夜里常在河湾附近沉思。",
+   "en": "Beneath its dopey look, it has actually grasped the truth of the universe. No one can glimpse what it is really thinking anymore. It often ponders near the river bend at night."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "dai dai nian",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "pouty_fish",
+  "name": {
+   "zh-CN": "嘟嘟鱼",
+   "en": "Pouty Fish"
+  },
+  "description": {
+   "zh-CN": "懒得动弹，就撅着嘴去够食物，久而久之便成了如今这副模样。",
+   "en": "Too lazy to move, it pouted its lips to reach for food, and over time it ended up looking like this."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "pond"
+  ],
+  "fight": 2,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "morning",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "light_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "du du yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "underbite_fish",
+  "name": {
+   "zh-CN": "地包天鱼",
+   "en": "Underbite Fish"
+  },
+  "description": {
+   "zh-CN": "因对自己天生的外表感到不自信，毕生追求着游历世界，学习最新的时尚潮流，再回到家乡。最远曾去到过北方的冰川，但那种时尚似乎很难被大众接受，也很少见。习惯夜行于码头附近。",
+   "en": "Insecure about its natural looks, it has spent its life traveling the world to learn the latest fashion trends before returning home. It has gone as far as the glaciers in the north, but its style seems hard for the public to accept and is rarely seen. It tends to roam near the dock at night."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "di bao tian yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "glowing_pearl",
+  "name": {
+   "zh-CN": "夜明珠",
+   "en": "Glowing Pearl"
+  },
+  "description": {
+   "zh-CN": "从贝壳中诞生的圆润宝珠，常在白天活动于巨石附近，吸收日光精华，因此在夜幕下会泛起微光。",
+   "en": "A round, lustrous pearl born from a shell. It often stays near the boulders by day, soaking up sunlight, which is why it glimmers faintly after dark."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "boulder",
+   "wreckage",
+   "midstream"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 16,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "ye ming zhu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "master_turtle",
+  "name": {
+   "zh-CN": "大师龟",
+   "en": "Master Turtle"
+  },
+  "description": {
+   "zh-CN": "据说只有绝世高手眼周才会呈现红色，而功夫初学者则会在眼周涂红以模仿。但真正开悟的修行者会踏实修行，身上的龟甲布满历练的痕迹。喜爱白天在岸边与同伴切磋比试。",
+   "en": "It is said that only true masters have red around their eyes, while kung fu beginners paint red around theirs to imitate them. But the truly enlightened train steadily, and their shells bear the marks of experience. It enjoys sparring with companions on the riverside during the day."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "light_snow"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "da shi gui",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "reagent_fish",
+  "name": {
+   "zh-CN": "大罐子鱼",
+   "en": "Reagent Fish"
+  },
+  "description": {
+   "zh-CN": "热爱化学的鱼。从一出生就在寻找并吞食特殊的化学物质。调配完成后，体内会结晶出瓶状结构，装着神秘的试剂成品。",
+   "en": "A fish that loves chemistry. Since birth it has been searching for and swallowing special chemicals. Once the mixture is done, a bottle-shaped crystal forms inside its body, holding a mysterious finished reagent."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "light_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "da guan zi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "antenna_fish",
+  "name": {
+   "zh-CN": "天线鱼",
+   "en": "Antenna Fish"
+  },
+  "description": {
+   "zh-CN": "拥有一张永远在状况外的空洞面孔。体型虽小，却倔强地在背上竖起一面高耸的旗鳍。它们坚持认为这根巨大的骨刺是用来接收宇宙信号的，但至今还什么都没接收到。",
+   "en": "It has a vacant face that is always out of the loop. Small as it is, it stubbornly raises a towering sail-like fin on its back. It insists the huge spine receives signals from the universe, though it still hasn't received anything."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "pond"
+  ],
+  "fight": 2,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "dusk",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "light_rain"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "tian xian yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "weird_stuff",
+  "name": {
+   "zh-CN": "奇怪的东西",
+   "en": "Weird Stuff"
+  },
+  "description": {
+   "zh-CN": "留着吧，说不定能派上用场。",
+   "en": "Keep it. It might come in handy someday."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder"
+  ],
+  "times": [
+   "after_midnight",
+   "dawn"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "qi guai de dong xi",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "radiodonta",
+  "name": {
+   "zh-CN": "奇虾",
+   "en": "Radiodonta"
+  },
+  "description": {
+   "zh-CN": "远古海洋中的神秘生物，曾经统治了一整片海域。它们坚信自己拥有最先进的捕猎技术，巨大的前肢能够解决一切问题。可惜经过漫长岁月，它们最大的用途只剩下一条……帮自己挠挠背。",
+   "en": "A mysterious creature of the ancient seas that once ruled an entire ocean. It firmly believes it has the most advanced hunting technique, and that its giant forelimbs can solve every problem. Sadly, after countless years, their greatest use is... scratching its own back."
+  },
+  "is_new": true,
+  "gear": "heavy",
+  "rods": [
+   "pond"
+  ],
+  "fight": 4,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "meteor_shower"
+  ],
+  "seasons": [
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 4,
+   "uncommon": 9,
+   "rare": 22,
+   "epic": 54,
+   "legendary": 144
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "qi xia",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "cry_fish",
+  "name": {
+   "zh-CN": "娃娃鱼",
+   "en": "Cry Fish"
+  },
+  "description": {
+   "zh-CN": "很爱哭的一种鱼，据说哭泣的原因是，它其实不是鱼。凌晨时分常在巨石附近以泪洗面。",
+   "en": "A fish that loves to cry. They say it cries because it is actually not a fish. It often weeps near the boulders in the small hours."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "riverside",
+   "boulder",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "dawn"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "wa wa yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "astro_fish",
+  "name": {
+   "zh-CN": "宇航鱼",
+   "en": "Astro Fish"
+  },
+  "description": {
+   "zh-CN": "总是幻想自己身处太空的小鱼。它们坚持不摘头盔，只为聆听那里面闷闷的回响，假装自己正孤独地漂浮在银河系边缘。千万别打扰它，它很享受这种孤独感。",
+   "en": "A little fish that always imagines itself in space. It refuses to take off its helmet, just to listen to the muffled echo inside and pretend it is drifting alone at the edge of the galaxy. Don't disturb it. It enjoys the solitude."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "pond"
+  ],
+  "fight": 2,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "morning",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "yu hang yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "shimmerfin",
+  "name": {
+   "zh-CN": "宝气鱼",
+   "en": "Shimmerfin"
+  },
+  "description": {
+   "zh-CN": "凭借一身在阳光下能折射出梦幻极光的偏光鳞片，它一直坚信自己是深海里最昂贵的高定珠宝。直到某天，一个路过的钓鱼佬一刀戳破了它的幻想，说它长得特别像某种两毛钱一包的水果糖包装纸。它那双瞪大的眼睛，就是听到这句话时被气出来的。",
+   "en": "With polarized scales that refract dreamy auroras in the sunlight, it has always believed it is the most expensive haute couture jewelry in the deep sea. Until one day a passing angler shattered the illusion, saying it looked just like a candy wrapper that costs pennies. Its wide, staring eyes are from the anger of hearing that."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "dawn",
+   "morning"
+  ],
+  "weather": [
+   "light_rain",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "bao qi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "razor_fang",
+  "name": {
+   "zh-CN": "尖齿鱼",
+   "en": "Razor Fang"
+  },
+  "description": {
+   "zh-CN": "拥有恐怖的尖牙，性格贪婪。为了彰显自己在食物链顶端的地位，特意进化出了如同顶级皮草般的奢华花纹。穿豹纹的通常脾气比较急，穿虎纹的则比较阴险。",
+   "en": "It has terrifying fangs and a greedy nature. To show off its place at the top of the food chain, it evolved luxurious patterns like high-end fur. Those in leopard print tend to be short-tempered, while those in tiger stripes are sly."
+  },
+  "is_new": false,
+  "gear": null,
+  "rods": [],
+  "fight": 2,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "afternoon",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh",
+   "rods(站点数据里 rodTypes 为空)"
+  ],
+  "pinyin": "jian chi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "normie_fish",
+  "name": {
+   "zh-CN": "平凡鱼",
+   "en": "Normie Fish"
+  },
+  "description": {
+   "zh-CN": "实在是没有任何特色的鱼，即便是稀少的个体，也相貌平平。即使大白天游到岸边，都很难多看一眼。很遗憾。",
+   "en": "A fish with really no distinguishing features. Even the rare ones look plain. Even when it swims to the shore in broad daylight, it is hard to give it a second glance. A pity."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 11,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "ping fan yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "dreamscale_fish",
+  "name": {
+   "zh-CN": "幻光鱼",
+   "en": "Dreamscale Fish"
+  },
+  "description": {
+   "zh-CN": "一种梦想成为霓虹灯的鱼。为了换取更加炫目的鳞片，用自己的视力与海妖做了交易，因此越稀有的个体，眼神越空洞。白天常在岸边出没，好让大家注意到它。",
+   "en": "A fish that dreams of becoming a neon light. To get more dazzling scales, it traded its eyesight to a sea witch, so the rarer the individual, the emptier its gaze. It often appears on the riverside by day so everyone will notice it."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "huan guang yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "ring",
+  "name": {
+   "zh-CN": "戒指",
+   "en": "Ring"
+  },
+  "description": {
+   "zh-CN": "这是你掉的铁戒指、银戒指，还是金戒指？",
+   "en": "Is this the iron ring, the silver ring, or the gold ring you dropped?"
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 4,
+  "locations": [
+   "boulder",
+   "wreckage"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 4,
+   "uncommon": 10,
+   "rare": 22,
+   "epic": 53,
+   "legendary": 144
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "jie zhi",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "huggy_axo",
+  "name": {
+   "zh-CN": "抱抱蝾",
+   "en": "Huggy Axo"
+  },
+  "description": {
+   "zh-CN": "因内心极度渴望友谊，它进化出了双手。只可惜手实在太短，终其一生也未能成功拥抱过任何鱼。如果你钓到了它，请给它一个拥抱。",
+   "en": "Desperately longing for friendship, it evolved hands. Unfortunately they are too short, and it has never managed to hug a single fish in its whole life. If you catch it, please give it a hug."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 5,
+  "locations": [
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "light_rain",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 5,
+   "uncommon": 12,
+   "rare": 28,
+   "epic": 69,
+   "legendary": 184
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "bao bao rong",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "rocklike_fish",
+  "name": {
+   "zh-CN": "拟岩鱼",
+   "en": "Rocklike Fish"
+  },
+  "description": {
+   "zh-CN": "擅长伪装，会拟态成看到的一切。少数视力不佳的个体会变化成闪烁着奇异光芒的怪模样，反而更显眼了。白天常在深水处活动。",
+   "en": "A master of disguise that mimics everything it sees. A few with poor eyesight turn into strange, glittering shapes, which only makes them stand out more. It often stays in deep water during the day."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "ni yan yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "boxer_shrimp",
+  "name": {
+   "zh-CN": "拳击虾",
+   "en": "Boxer Shrimp"
+  },
+  "description": {
+   "zh-CN": "十分好斗的一种虾，常在夜里聚集于岸边，举办拳击比赛。经常获胜的个体，身上印满了聚光灯的痕迹。",
+   "en": "A very combative shrimp that gathers on the riverside at night to hold boxing matches. Frequent winners are covered in spotlight marks."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "quan ji xia",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "copyfish",
+  "name": {
+   "zh-CN": "拷贝鱼",
+   "en": "Copyfish"
+  },
+  "description": {
+   "zh-CN": "这种鱼会把曾去过地方的纹理印在身上当作炫耀。据说最稀有的个体身上会出现棋盘或金币的纹样，被作为鱼会下棋和理财的最强证据。常在午夜后来到码头附近游荡，直到日出才肯离去。",
+   "en": "This fish prints the textures of places it has visited onto its body as a show-off. The rarest ones are said to have checkerboard or gold coin patterns, taken as the ultimate proof that fish can play chess and manage money. It wanders near the dock after midnight and leaves only at sunrise."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "dock",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "dawn"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "kao bei yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "trainer_fish",
+  "name": {
+   "zh-CN": "教练鱼",
+   "en": "Trainer Fish"
+  },
+  "description": {
+   "zh-CN": "游泳健身了解一下？昨天没练吧？今天练吗？下午有时间吗？你见我会员了吗？",
+   "en": "Interested in swim training? Didn't work out yesterday, did you? Training today? Free this afternoon? Have you seen my membership card?"
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "riverside",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "dusk",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 16,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "jiao lian yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "yakuza_fish",
+  "name": {
+   "zh-CN": "极道鱼",
+   "en": "Yakuza Fish"
+  },
+  "description": {
+   "zh-CN": "河口组的成员。地位越高的鱼，身上的纹身越复杂霸气。那些全身金黄、满背虎纹的大佬，通常统领着整条河流的保护费生意。别盯着它看，它会以为你在挑衅。",
+   "en": "A member of the River Mouth Gang. The higher a fish's rank, the more intricate and imposing its tattoos. The bosses with golden bodies and tiger stripes on their backs usually run the protection racket for the entire river. Don't stare at it, or it will think you're picking a fight."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "ji dao yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "jello_fish",
+  "name": {
+   "zh-CN": "果冻鱼",
+   "en": "Jello Fish"
+  },
+  "description": {
+   "zh-CN": "它们最讨厌被误认为是水母的亲戚。拥有像史莱姆般柔软的身体，更能在水中悄无声息地游动，避免被捕食者发现。常在巨石附近活动，不太喜欢晒太阳。",
+   "en": "It hates being mistaken for a jellyfish relative. Its body is soft like slime, letting it swim silently and avoid predators. It is often active near the boulders and doesn't like sunbathing."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 5,
+  "locations": [
+   "boulder"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 5,
+   "uncommon": 12,
+   "rare": 28,
+   "epic": 69,
+   "legendary": 184
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "guo dong yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "durian_turtle",
+  "name": {
+   "zh-CN": "榴莲龟",
+   "en": "Durian Turtle"
+  },
+  "description": {
+   "zh-CN": "浑身长满尖刺的古老海龟。因防御力惊人，极少有掠食者敢对它下嘴。唯一的例外是高度近视的巨型章鱼，总把它误认成榴莲抓走试图剥皮，虽说每次都以触手扎肿而告终。为了摆脱这种烦人的骚扰，聪明的个体搞起了伪装：有的偷了岸边的遮阳伞披在身上，有的则研究出了隐身涂层，目前还在申请专利。",
+   "en": "An ancient sea turtle covered in spikes. Its defense is so strong that few predators dare take a bite. The only exception is the extremely nearsighted giant octopus, which keeps mistaking it for a durian and grabbing it to peel, always ending with swollen tentacles. To escape the harassment, clever individuals have started disguising themselves: some steal a beach umbrella to wear, others have developed an invisibility coating that is still pending a patent."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 5,
+  "locations": [
+   "boulder"
+  ],
+  "times": [
+   "after_midnight",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "light_rain"
+  ],
+  "seasons": [
+   "summer",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 5,
+   "uncommon": 12,
+   "rare": 28,
+   "epic": 69,
+   "legendary": 184
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "liu lian gui",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "pharaoh_fish",
+  "name": {
+   "zh-CN": "水法老",
+   "en": "Pharaoh Fish"
+  },
+  "description": {
+   "zh-CN": "从尼罗河远道而来的庞大家族，每一片鱼鳞中都蕴藏着古老神秘文明的痕迹。据说向家族长老行礼的方式，是亲吻它的鱼尾。",
+   "en": "A huge family that came a long way from the Nile, with traces of an ancient, mysterious civilization in every scale. The way to pay respects to the family elder is said to be kissing its tail."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "shui fa lao",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "river_horse",
+  "name": {
+   "zh-CN": "河马",
+   "en": "River Horse"
+  },
+  "description": {
+   "zh-CN": "拥有如同战马般高傲的头部线条，脾气极其暴躁。它们总是在水底拉帮结派地发起威风凛凛的冲锋，坚信自己是海洋的铁骑。可惜因为没有脚，每次冲锋完之后，都只能尴尬地等水流把自己慢慢冲回原地。",
+   "en": "With a head as proud as a warhorse, it has an extremely short temper. It forms gangs and launches majestic charges along the bottom, convinced it is the cavalry of the sea. Having no legs, though, after every charge it can only wait awkwardly for the current to slowly wash it back."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 6,
+  "locations": [
+   "midstream"
+  ],
+  "times": [
+   "after_midnight",
+   "morning"
+  ],
+  "weather": [
+   "light_rain",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "summer",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 6,
+   "uncommon": 13,
+   "rare": 31,
+   "epic": 75,
+   "legendary": 203
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "he ma",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "mud_monkey",
+  "name": {
+   "zh-CN": "泥猴子",
+   "en": "Mud Monkey"
+  },
+  "description": {
+   "zh-CN": "喜欢在泥滩上跳来跳去的小鱼，甚至成立了街舞俱乐部。只在冬季出没于冰洞。",
+   "en": "A little fish that loves hopping around on mudflats and even founded a street dance club. It appears at the ice holes only in winter."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "pond"
+  ],
+  "fight": 2,
+  "locations": [
+   "ice_hole"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "light_snow"
+  ],
+  "seasons": [
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "ni hou zi",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "meteor_fish",
+  "name": {
+   "zh-CN": "流星鱼",
+   "en": "Meteor Fish"
+  },
+  "description": {
+   "zh-CN": "相信自己来自遥远宇宙的神秘鱼类。它们每天都在水中高速穿梭，模拟流星划过夜空的姿态，并期待有一天能被宇航员接回故乡。可惜目前唯一会把它们送出水面的，只有钓鱼佬手中的鱼竿。",
+   "en": "A mysterious fish that believes it came from the distant universe. Every day it darts through the water at high speed, mimicking a meteor across the night sky, hoping to be taken home by astronauts someday. Sadly, the only thing that lifts it out of the water is an angler's rod."
+  },
+  "is_new": true,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 6,
+  "locations": [
+   "riverside",
+   "midstream"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "meteor_shower"
+  ],
+  "seasons": [
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 6,
+   "uncommon": 13,
+   "rare": 31,
+   "epic": 75,
+   "legendary": 203
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "liu xing yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "hero_fish",
+  "name": {
+   "zh-CN": "流浪剑客",
+   "en": "Hero Fish"
+  },
+  "description": {
+   "zh-CN": "尾部佩剑，独来独往。会用尖锐的尾部吓退敌人。虽然自身体型很小，但也会努力保护别的陌生小鱼小虾。常在白天出没在岸边。",
+   "en": "A sword at its tail, it walks alone. It scares enemies away with its sharp tail. Though small, it works hard to protect other strange little fish and shrimp. It is often seen on the riverside during the day."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "riverside",
+   "dock",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 11,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "liu lang jian ke",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "seahog",
+  "name": {
+   "zh-CN": "海底豚",
+   "en": "Seahog"
+  },
+  "description": {
+   "zh-CN": "深海大肥猪，体脂率极高。为了逃避运动，将自己伪装成了满脸通红的样子，假装已经力竭。深夜在沉船附近吃夜宵的时候，要是遇到教练鱼，倒也可以游得飞快。",
+   "en": "A big fat hog of the deep sea with an extremely high body fat percentage. To avoid exercise, it disguised itself with a bright red face, pretending to be exhausted. When eating a midnight snack near the shipwreck, if it runs into a Trainer Fish, it can swim incredibly fast."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream"
+  ],
+  "times": [
+   "after_midnight",
+   "dawn"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "hai di tun",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "fireworks_fish",
+  "name": {
+   "zh-CN": "烟花鱼",
+   "en": "Fireworks Fish"
+  },
+  "description": {
+   "zh-CN": "一种令人着迷的鱼，像微型烟花般点亮水面。它的鳞片闪烁着多彩光芒，从低调的银色到耀眼的金色，意图吸引所有目光。白天常在岸边活动，弥补着白天无法欣赏到烟花的遗憾。",
+   "en": "A fascinating fish that lights up the water like a miniature firework. Its scales glitter in many colors, from modest silver to dazzling gold, in an attempt to attract all eyes. It is often active on the riverside during the day, making up for not being able to enjoy fireworks in daylight."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "riverside",
+   "dock",
+   "wreckage",
+   "river_bend"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "yan hua yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "lava_fish",
+  "name": {
+   "zh-CN": "熔岩鱼",
+   "en": "Lava Fish"
+  },
+  "description": {
+   "zh-CN": "当岩浆遇上冰川时，灼热的岩浆中会诞生的鱼类。部分个体体内沉睡着迷你小火山。常在白天出没于河中央地带。",
+   "en": "A fish born in the scorching lava when magma meets glacier. Some individuals have a tiny volcano sleeping inside. It often appears in the midstream area during the day."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "dusk"
+  ],
+  "weather": [
+   "sunny"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "rong yan yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "peony_fish",
+  "name": {
+   "zh-CN": "牡丹鱼",
+   "en": "Peony Fish"
+  },
+  "description": {
+   "zh-CN": "形态如盛开的牡丹花，夜间休息时则会像花苞般合拢。喜欢白天在岸边寻找能与之争奇斗艳的花朵。",
+   "en": "Shaped like a blooming peony, it closes up like a bud when resting at night. It likes to look for flowers on the riverside during the day to compete with in beauty."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "riverside",
+   "dock",
+   "wreckage",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "dusk"
+  ],
+  "weather": [
+   "sunny"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 11,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "mu dan yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "doghead_fish",
+  "name": {
+   "zh-CN": "狗头鱼",
+   "en": "Doghead Fish"
+  },
+  "description": {
+   "zh-CN": "狗头鱼身的生物，有时候会努力发出汪汪叫的声音，可惜在水面上听不到。常在巨石附近看日出和日落。",
+   "en": "A creature with a dog's head and a fish's body. It sometimes tries hard to bark, but sadly it can't be heard above the water. It often watches the sunrise and sunset near the boulders."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "riverside",
+   "boulder",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "dawn",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "spring",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "gou tou yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "tarantula_crab",
+  "name": {
+   "zh-CN": "狼蛛蟹",
+   "en": "Tarantula Crab"
+  },
+  "description": {
+   "zh-CN": "带有蜘蛛基因的一种螃蟹，横行霸道的神奇造物。午后喜欢到岸边晒太阳。",
+   "en": "A crab with spider genes, a wondrous creature that swaggers sideways. It likes to sunbathe on the riverside in the afternoon."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "lang zhu xie",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "hognose_fish",
+  "name": {
+   "zh-CN": "猪鼻鱼",
+   "en": "Hognose Fish"
+  },
+  "description": {
+   "zh-CN": "顾名思义，长着猪鼻的鱼，可以通过嗅闻搜寻海底松露。",
+   "en": "As its name suggests, a fish with a pig's nose that sniffs out truffles on the seabed."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "boulder",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "zhu bi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "pleaser_fish",
+  "name": {
+   "zh-CN": "甲方满意鱼",
+   "en": "Pleaser Fish"
+  },
+  "description": {
+   "zh-CN": "为了迎合甲方的需求，拼命改变自身外观的讨好型鱼类。据说极个别个体已经进化出了五彩斑斓的黑。工作时间才会出现在河中央。",
+   "en": "A people-pleasing fish that desperately changes its appearance to satisfy the client's demands. A very few individuals are said to have evolved a colorful black. It only shows up in the midstream during working hours."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "jia fang man yi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "visual_kei_fish",
+  "name": {
+   "zh-CN": "视觉系",
+   "en": "Visual Kei Fish"
+  },
+  "description": {
+   "zh-CN": "喜爱视觉系美学的鱼，总想要变得更加华丽。",
+   "en": "A fish that loves visual kei aesthetics and always wants to be more flamboyant."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "boulder",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "shi jue xi",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "chopstick_gar",
+  "name": {
+   "zh-CN": "筷子鳝",
+   "en": "Chopstick Gar"
+  },
+  "description": {
+   "zh-CN": "细长的尖嘴十分便利，不仅能够夹取食物，还能衔着小石子修建居所。它们甚至是鱼类中第一个为自己的嘴巴申请专利的族群。",
+   "en": "Its slender, pointed mouth is very handy: it can pick up food and carry small stones to build a home. They may even be the first fish to patent their own mouths."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "pond"
+  ],
+  "fight": 3,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "dusk",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "kuai zi shan",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "fan_shrimp",
+  "name": {
+   "zh-CN": "粉丝虾",
+   "en": "Fan Shrimp"
+  },
+  "description": {
+   "zh-CN": "十分爱看拳击比赛的小虾米。虽然没有训练过，但是觉得自己很能打。不看比赛的时候，就在码头闲逛。",
+   "en": "A little shrimp that loves watching boxing matches. Though it has never trained, it thinks it can really fight. When not watching matches, it hangs around the dock."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "fen si xia",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "bold_redline_fish",
+  "name": {
+   "zh-CN": "粗红线",
+   "en": "Bold Redline Fish"
+  },
+  "description": {
+   "zh-CN": "身侧被一道红线划过的鱼，那条线被认为是它命运的刻痕，走到哪儿都有人想解读它的意义，曾衍生出几十种不同的学说。",
+   "en": "A fish with a red line across its side, thought to be the mark of its destiny. Everywhere it goes, someone tries to decipher its meaning, giving rise to dozens of different theories."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "dawn",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "cu hong xian",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "arhat_fish",
+  "name": {
+   "zh-CN": "罗汉鱼",
+   "en": "Arhat Fish"
+  },
+  "description": {
+   "zh-CN": "据说吃下这种鱼的人要么获得永生，要么当场毙命。",
+   "en": "It is said that whoever eats this fish will either gain immortality or drop dead on the spot."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 6,
+  "locations": [
+   "riverside"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 6,
+   "uncommon": 13,
+   "rare": 31,
+   "epic": 75,
+   "legendary": 203
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "较低",
+  "unverified": [],
+  "pinyin": "luo han yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "whisker_fish",
+  "name": {
+   "zh-CN": "美髯公",
+   "en": "Whisker Fish"
+  },
+  "description": {
+   "zh-CN": "一直撇着大嘴，看起来很不好相处的鱼。其实只是在等着你夸夸它们引以为傲的胡须。听到赞美时，会咧嘴傻笑。夜晚常在沉船附近出没。",
+   "en": "A fish that keeps a big frown and looks hard to get along with. In truth, it is just waiting for you to compliment its prized whiskers. When praised, it grins foolishly. It often appears near the shipwreck at night."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "dawn"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "mei ran gong",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "tutu_balletfish",
+  "name": {
+   "zh-CN": "芭蕾蓬蓬鱼",
+   "en": "Tutu Balletfish"
+  },
+  "description": {
+   "zh-CN": "柔软轻盈的鱼尾酷似芭蕾舞裙，由此得名。舞技精湛的个体才能出演反派角色，换上艳丽夸张的妆容。习惯在河中央迎着阳光起舞，因此白天常能见到它们。",
+   "en": "Its soft, airy tail resembles a ballet tutu, hence the name. Only the most skilled dancers get to play the villain, wearing flamboyant makeup. It likes to dance facing the sun in the midstream, so it is often seen during the day."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "ba lei peng peng yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "blue_tears",
+  "name": {
+   "zh-CN": "蓝眼泪",
+   "en": "Blue Tears"
+  },
+  "description": {
+   "zh-CN": "有着海蓝宝石般美丽身躯的鱼类。据说有些大鲸鱼会雇佣一群海蓝宝鱼依附在自己身侧生活，远远看去就像戴着一串晶莹剔透的项链。只在冬季出没于冰洞。",
+   "en": "A fish with a body as beautiful as aquamarine. It is said some great whales hire a school of aquamarine fish to cling to their sides, which from afar looks like a crystal-clear necklace. It appears at the ice holes only in winter."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "ice_hole"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "lan yan lei",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "trunky_fish",
+  "name": {
+   "zh-CN": "象鼻鱼",
+   "en": "Trunky Fish"
+  },
+  "description": {
+   "zh-CN": "一种因为嫉妒陆地大象的人气，而强行拉长嘴部的鱼类。本来想模仿大象喷水，但因为肺活量不足，每次只能尴尬地憋出几个气泡。",
+   "en": "A fish that stretched its mouth out of envy for the popularity of land elephants. It wanted to spray water like an elephant, but with too little lung capacity it can only awkwardly blow out a few bubbles."
+  },
+  "is_new": false,
+  "gear": null,
+  "rods": [],
+  "fight": 4,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 4,
+   "uncommon": 9,
+   "rare": 22,
+   "epic": 54,
+   "legendary": 144
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh",
+   "rods(站点数据里 rodTypes 为空)"
+  ],
+  "pinyin": "xiang bi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "louis_fish",
+  "name": {
+   "zh-CN": "路易鱼",
+   "en": "Louis Fish"
+  },
+  "description": {
+   "zh-CN": "体表遍布着象征富贵奢华的纹样，性格虚荣的族群，部分个体会发出驴叫。",
+   "en": "A vain school whose bodies are covered in patterns symbolizing wealth and luxury. Some individuals bray like donkeys."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "pond"
+  ],
+  "fight": 2,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "dawn",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "lu yi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "rad_bass",
+  "name": {
+   "zh-CN": "辐射鲈",
+   "en": "Rad Bass"
+  },
+  "description": {
+   "zh-CN": "从某个核实验秘密基地的下水道逃出生天的族群，经历过不同程度的辐射，外观因此发生了变化。也有幸存者未经实验就已逃脱，但愿它们的理智未受影响……常在午后出没于码头。",
+   "en": "A school that escaped through the sewers of a secret nuclear test base. Exposed to varying levels of radiation, their appearance has changed. Some survivors escaped before any experiments, and let's hope their sanity is intact... It often appears at the dock in the afternoon."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "sunny",
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "fu she lu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "golden_frog",
+  "name": {
+   "zh-CN": "金蛙",
+   "en": "Golden Frog"
+  },
+  "description": {
+   "zh-CN": "成功长大为蛙形态的幸运儿，体表会慢慢积累黄金般的光芒。午后常在岸边嬉戏。",
+   "en": "A lucky one that has grown into frog form, its body slowly accumulating a golden glow. It frolics on the riverside in the afternoon."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "afternoon",
+   "dusk"
+  ],
+  "weather": [
+   "sunny"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": {
+   "standard": "蝌蚪宝宝",
+   "uncommon": "大蝌蚪",
+   "rare": "幼蛙",
+   "epic": "青蛙",
+   "legendary": "金蛙"
+  },
+  "rarity_descriptions_zh": {
+   "standard": "看起来像蝌蚪，但其实只有少数才能成功长大为蛙形态。蛙形态下，体表会慢慢积累黄金般的光芒。午后常在岸边嬉戏。",
+   "uncommon": "看起来像蝌蚪，但其实只有少数才能成功长大为蛙形态。蛙形态下，体表会慢慢积累黄金般的光芒。午后常在岸边嬉戏。",
+   "rare": "成功长大为蛙形态的幸运儿，体表会慢慢积累黄金般的光芒。午后常在岸边嬉戏。",
+   "epic": "成功长大为蛙形态的幸运儿，体表会慢慢积累黄金般的光芒。午后常在岸边嬉戏。",
+   "legendary": "成功长大为蛙形态的幸运儿，体表会慢慢积累黄金般的光芒。午后常在岸边嬉戏。"
+  },
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "jin wa",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "money_pouch",
+  "name": {
+   "zh-CN": "钱袋",
+   "en": "Money Pouch"
+  },
+  "description": {
+   "zh-CN": "袋中装满了古老的骨状货币，不知今日价值几何？",
+   "en": "The pouch is full of ancient bone-shaped currency. What might it be worth today?"
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "dock",
+   "wreckage",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "dawn"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 16,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "qian dai",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "po_fish",
+  "name": {
+   "zh-CN": "阿宝鱼",
+   "en": "Po Fish"
+  },
+  "description": {
+   "zh-CN": "怀抱着功夫梦的胖乎乎的小鱼，爱吃馒头。因每天都在练习“饿虎扑食”而日渐发福，结果连低头想看到自己的尾巴都成了奢望。",
+   "en": "A chubby little fish with kung fu dreams that loves steamed buns. Practicing its \"hungry tiger pounces\" every day has made it plumper, and now it can't even look down to see its own tail."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "pond"
+  ],
+  "fight": 3,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "morning",
+   "afternoon"
+  ],
+  "weather": [
+   "sunny",
+   "light_rain"
+  ],
+  "seasons": [
+   "spring"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 16,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "a bao yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "pottery_fish",
+  "name": {
+   "zh-CN": "陶艺鱼",
+   "en": "Pottery Fish"
+  },
+  "description": {
+   "zh-CN": "身上记载着远古文明的纹样。曾用粘土涂满全身以躲避天敌，但随着生活逐渐安逸，这种伪装演变成了纯粹的自我彰显。为了争夺稀有的矿物颜料，它们甚至会大打出手。",
+   "en": "Its body bears patterns of an ancient civilization. It once smeared clay all over itself to hide from predators, but as life grew comfortable, the disguise turned into pure showing off. They even fight over rare mineral pigments."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "light_rain",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "tao yi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "thunder_eel",
+  "name": {
+   "zh-CN": "雷鳗",
+   "en": "Thunder Eel"
+  },
+  "description": {
+   "zh-CN": "这种鳗鱼其实非常害怕电闪雷鸣，夜里常躲在河湾的淤泥中，身上的保护色与环境融为一体。据说偶尔有勇敢的个体尝试了大胆直面风雨雷电，反而发生了积极变异，外表变得华丽异常。",
+   "en": "This eel is actually terrified of thunder and lightning. At night it hides in the mud of the river bend, its protective coloring blending into the surroundings. Occasionally a brave individual faces the storm head-on and mutates positively, becoming strikingly gorgeous."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 4,
+  "locations": [
+   "wreckage",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "dawn"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 4,
+   "uncommon": 9,
+   "rare": 22,
+   "epic": 54,
+   "legendary": 144
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "lei man",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "porcelain_fish",
+  "name": {
+   "zh-CN": "青瓷鱼",
+   "en": "Porcelain Fish"
+  },
+  "description": {
+   "zh-CN": "据说是一船沉没的上好瓷器成了精。大部分鱼只继承了碎片，看起来灰头土脸；只有那些拼凑完整的幸运儿，才能重现几百年前的绝世花纹。小心轻放，它们或许很保值。",
+   "en": "Said to be a shipload of fine porcelain that sank and came to life. Most fish inherited only fragments and look drab, but the lucky ones that pieced themselves together can show patterns from centuries ago. Handle with care, as they may hold their value."
+  },
+  "is_new": false,
+  "gear": null,
+  "rods": [],
+  "fight": 3,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "morning",
+   "dusk"
+  ],
+  "weather": [
+   "foggy",
+   "heavy_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh",
+   "rods(站点数据里 rodTypes 为空)"
+  ],
+  "pinyin": "qing ci yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "pompadour_fish",
+  "name": {
+   "zh-CN": "飞机头",
+   "en": "Pompadour Fish"
+  },
+  "description": {
+   "zh-CN": "行事鲁莽、横冲直撞的小鱼，性格张扬又特立独行，闯祸是家常便饭。好在这副独特的身形让它们总能溜得飞快。只在冬季出没于冰洞。",
+   "en": "A reckless little fish that charges around, flamboyant and unconventional, with trouble-making as a daily habit. Luckily its distinctive shape lets it flee quickly. It appears at the ice holes only in winter."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "ice_hole"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "fei ji tou",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "liar_fish",
+  "name": {
+   "zh-CN": "骗子鱼",
+   "en": "Liar Fish"
+  },
+  "description": {
+   "zh-CN": "喜爱欺骗的族群，说过越多的谎，体表越红。最后已经和最初的模样判若两鱼。夜里常在码头附近寻觅下一个被骗者。",
+   "en": "A school that loves to deceive. The more lies it tells, the redder its body becomes, until it looks like a completely different fish. At night it looks for its next victim near the dock."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 2,
+  "locations": [
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream"
+  ],
+  "times": [
+   "dawn",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 5,
+   "rare": 12,
+   "epic": 28,
+   "legendary": 76
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "良好",
+  "unverified": [],
+  "pinyin": "pian zi yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "ghostblade_fish",
+  "name": {
+   "zh-CN": "鬼刀鱼",
+   "en": "Ghostblade Fish"
+  },
+  "description": {
+   "zh-CN": "这种鱼的祖先被利刃划伤之后，后代中竟出现了酷似匕首的造型，誓要某一天报仇雪恨。但后来可能忘记了。",
+   "en": "After this fish's ancestor was slashed by a blade, its descendants came out shaped like daggers, vowing to take revenge one day. But they have probably forgotten."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "gui dao yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "ghostooth_fish",
+  "name": {
+   "zh-CN": "鬼牙鱼",
+   "en": "Ghostooth Fish"
+  },
+  "description": {
+   "zh-CN": "这种鱼的祖先被不明机械砸中之后，后代中竟出现了与机械类似的绿光，誓要某一天寻回不明机械。但后来可能忘记了。",
+   "en": "After this fish's ancestor was hit by an unknown machine, its descendants came out with a similar green glow, vowing to find the unknown machine one day. But they have probably forgotten."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "foggy",
+   "light_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "gui ya yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "ghostiger_fish",
+  "name": {
+   "zh-CN": "鬼虎鱼",
+   "en": "Ghostiger Fish"
+  },
+  "description": {
+   "zh-CN": "这种鱼的祖先被老虎咬过之后，后代中竟出现了酷似虎皮的斑纹，誓要某一天报仇雪恨。但后来可能忘记了。",
+   "en": "After this fish's ancestor was bitten by a tiger, its descendants came out with tiger-like stripes, vowing to take revenge one day. But they have probably forgotten."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "dawn",
+   "dusk"
+  ],
+  "weather": [
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "gui hu yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "coco_fish",
+  "name": {
+   "zh-CN": "鳄霸鱼",
+   "en": "Coco Fish"
+  },
+  "description": {
+   "zh-CN": "名如其鱼，据说和鳄霸五百年前是一家。",
+   "en": "True to its name, it is said to have been family with the crocodile bully five hundred years ago."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure"
+  ],
+  "fight": 3,
+  "locations": [
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "light_snow",
+   "heavy_snow"
+  ],
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "sell_price_treats": {
+   "standard": 3,
+   "uncommon": 7,
+   "rare": 17,
+   "epic": 40,
+   "legendary": 107
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "一般",
+  "unverified": [],
+  "pinyin": "e ba yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "loachie",
+  "name": {
+   "zh-CN": "鳅鳅鱼",
+   "en": "Loachie"
+  },
+  "description": {
+   "zh-CN": "逃避型鱼格，一旦察觉到被关注就会立即钻进泥里，假装不存在。因为太会玩消失，至今没人真正数清过它们的数量。",
+   "en": "An avoidant personality: as soon as it senses attention, it burrows into the mud and pretends not to exist. It is so good at disappearing that no one has ever really counted how many there are."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond",
+   "ice_hole"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "极佳",
+  "unverified": [],
+  "pinyin": "qiu qiu yu",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "quack_fish",
+  "name": {
+   "zh-CN": "黄鸭叫",
+   "en": "Quack Fish"
+  },
+  "description": {
+   "zh-CN": "梦想成为鸭子的一种鱼，喜欢模仿嘎嘎的叫声。夜里巨石附近传来的鸭声，大抵是它们在大聊八卦。",
+   "en": "A fish that dreams of becoming a duck and loves to imitate quacking. The quacks heard near the boulders at night are probably them gossiping away."
+  },
+  "is_new": false,
+  "gear": "heavy",
+  "rods": [
+   "lure",
+   "pond"
+  ],
+  "fight": 1,
+  "locations": [
+   "riverside",
+   "dock",
+   "boulder",
+   "wreckage",
+   "midstream",
+   "river_bend"
+  ],
+  "times": [
+   "after_midnight",
+   "night"
+  ],
+  "weather": [
+   "sunny",
+   "foggy"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": "很好",
+  "unverified": [],
+  "pinyin": "huang ya jiao",
+  "description_en_source": "translation"
+ },
+ {
+  "id": "black_crucian",
+  "name": {
+   "zh-CN": "黑鲫鱼",
+   "en": "Black Crucian"
+  },
+  "description": {
+   "zh-CN": "嫌弃自己灰扑扑的保护色，于是疯狂在河底的云母石上摩擦身体。大多数只是在鳞片上留下了伤痕，但极少数毅力惊人的个体，竟然真的把鳞片磨得像镜子一样反光。",
+   "en": "Disliking its dull protective coloring, it rubs itself frantically against the mica on the riverbed. Most only leave scars on their scales, but a very few with astonishing perseverance actually polish their scales until they reflect like mirrors."
+  },
+  "is_new": false,
+  "gear": "light",
+  "rods": [
+   "lure",
+   "pond",
+   "simple"
+  ],
+  "fight": 1,
+  "locations": [
+   "pond"
+  ],
+  "times": [
+   "dawn",
+   "morning"
+  ],
+  "weather": [
+   "sunny",
+   "light_rain"
+  ],
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "sell_price_treats": {
+   "standard": 2,
+   "uncommon": 4,
+   "rare": 8,
+   "epic": 20,
+   "legendary": 53
+  },
+  "rarity_names_zh": null,
+  "rarity_descriptions_zh": null,
+  "bite_tier_zh": null,
+  "unverified": [
+   "bite_tier_zh"
+  ],
+  "pinyin": "hei ji yu",
+  "description_en_source": "translation"
+ }
+]
