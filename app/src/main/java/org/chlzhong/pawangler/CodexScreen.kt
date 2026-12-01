@@ -346,7 +346,7 @@ fun CodexApp(vm: CodexViewModel) {
                     title = { SearchTopField(filters.query, vm::setQuery, searchFocus) },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = cs.surface,
-                        scrolledContainerColor = cs.surface,
+                        scrolledContainerColor = cs.surfaceContainer,
                     ),
                     scrollBehavior = scrollBehavior,
                 )
@@ -366,7 +366,7 @@ fun CodexApp(vm: CodexViewModel) {
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = cs.surface,
-                    scrolledContainerColor = cs.surface,
+                    scrolledContainerColor = cs.surfaceContainer,
                 ),
                 scrollBehavior = scrollBehavior,
                 actions = {
@@ -698,7 +698,7 @@ private fun SectionLabel(title: String) {
     Text(
         title,
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
     )
 }
@@ -754,7 +754,7 @@ private fun LiveBanner(phaseLabel: String, phaseId: String, minutesLeft: Int) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(MaterialTheme.shapes.medium)
             .background(cs.tertiaryContainer)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -783,18 +783,18 @@ private fun OptionTile(
     onToggle: () -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(16.dp)
+    val shape = MaterialTheme.shapes.large
     Box(
         modifier
             .clip(shape)
             .background(if (selected) cs.primaryContainer else cs.surfaceContainerHigh)
-            .border(if (selected) 2.dp else 1.dp, if (selected) cs.primary else cs.outlineVariant.copy(alpha = 0.6f), shape)
+            .then(if (selected) Modifier.border(2.dp, cs.primary, shape) else Modifier)
             .toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onToggle() }),
         contentAlignment = Alignment.Center,
     ) {
         // A locked tile that is not the live phase is dimmed; the live phase keeps its full selected look.
         Column(
-            Modifier.fillMaxWidth().alpha(if (enabled || selected) 1f else 0.45f).padding(horizontal = 4.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().alpha(if (enabled || selected) 1f else DISABLED_ALPHA).padding(horizontal = 4.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (icon != null) {
@@ -912,7 +912,15 @@ private fun CodexContent(
 private fun SearchTopField(query: String, onQuery: (String) -> Unit, focusRequester: FocusRequester) {
     val cs = MaterialTheme.colorScheme
     val focusManager = LocalFocusManager.current
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .background(cs.surfaceContainerHigh)
+            .padding(start = 16.dp, end = if (query.isEmpty()) 16.dp else 0.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         BasicTextField(
             value = query,
             onValueChange = onQuery,
@@ -1083,7 +1091,7 @@ private fun AlphabetIndex(
         Column(
             Modifier
                 .align(Alignment.CenterEnd)
-                .width(28.dp)
+                .width(32.dp)
                 .height(stripH)
                 .graphicsLayer { this.alpha = indexAlpha }
                 .clip(RoundedCornerShape(14.dp))
@@ -1097,7 +1105,7 @@ private fun AlphabetIndex(
             keys.forEach { l ->
                 Text(
                     l,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.labelSmall,
                     fontWeight = if (l == highlight) FontWeight.Bold else FontWeight.Medium,
                     color = if (l == highlight) cs.primary else cs.onSurfaceVariant,
                 )
@@ -1111,7 +1119,7 @@ private fun AlphabetIndex(
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .offset(x = (-44).dp, y = cy - 28.dp)
+                    .offset(x = (-48).dp, y = cy - 28.dp)
                     .size(56.dp)
                     .clip(CircleShape)
                     .background(cs.primaryContainer),
@@ -1133,6 +1141,13 @@ private fun EmptyState(filters: Filters, onClear: () -> Unit) {
         Modifier.fillMaxWidth().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        Icon(
+            Icons.Filled.Search,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(48.dp),
+        )
+        Spacer(Modifier.height(12.dp))
         Text(
             when {
                 filters.query.isNotBlank() -> stringResource(R.string.empty_search, filters.query.trim())
@@ -1146,10 +1161,12 @@ private fun EmptyState(filters: Filters, onClear: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         if (filters.isActive) {
+            Spacer(Modifier.height(4.dp))
             Text(
                 stringResource(R.string.empty_relax),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
             )
             TextButton(onClick = onClear) { Text(stringResource(R.string.empty_clear)) }
         }
@@ -1324,8 +1341,8 @@ private fun FilterFabMenu(
                         }
                     },
                 shape = MaterialTheme.shapes.large,
-                color = if (open) cs.tertiaryContainer else cs.primaryContainer,
-                contentColor = if (open) cs.onTertiaryContainer else cs.onPrimaryContainer,
+                color = if (open) cs.primary else cs.primaryContainer,
+                contentColor = if (open) cs.onPrimary else cs.onPrimaryContainer,
                 shadowElevation = 6.dp,
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -1333,7 +1350,7 @@ private fun FilterFabMenu(
                         if (isOpen) {
                             Icon(Icons.Filled.Close, contentDescription = null)
                         } else {
-                            BadgedBox(badge = { if (total > 0) Badge { Text("$total") } }) {
+                            BadgedBox(badge = { if (total > 0) Badge(containerColor = cs.primary, contentColor = cs.onPrimary) { Text("$total") } }) {
                                 Icon(FilterListIcon, contentDescription = null)
                             }
                         }
@@ -1485,7 +1502,6 @@ private fun FacetSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        scrimColor = Color.Black.copy(alpha = 0.12f),
     ) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             // The title gets its own line (long titles such as "Season · Time · Weather" must never fight the buttons);

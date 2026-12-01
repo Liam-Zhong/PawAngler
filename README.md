@@ -36,6 +36,13 @@ Requires JDK 17, Gradle 8.13, AGP 8.13.2, Kotlin 2.3.0 (see `build.gradle.kts`).
 - **Stats sheet** (tap the title): counted in qualities, not species. Only percentages are shown; tap one for a small tip with the exact numbers.
 - **Colors**: warm caramel-amber primary on the cream background, teal reserved for "live" things, no pure-white blocks (attribute chips and the
   fish picture frame use the same warm tones as the grid cards). *Clear collection* is an outlined error-colored button, not a filled one.
+- **Design rules** (Material 3, not Expressive). *Roles*: primary container = "on" (collected card, selected filter tile, closed filter button),
+  tertiary = live only, secondary container = static info chips, error = destructive only. *Shapes*: only the five theme shapes (4 / 8 / 12 / 16 / 28 dp),
+  no per-screen radii. *Containers*: tonal fills, no extra hairlines. *Disabled*: `DISABLED_ALPHA` (38%) everywhere. *Scrim*: the M3 default (32%).
+- **Accessibility**: all hand-picked colors live in `Colors.kt` and `ThemeContrastTest` checks them (4.5:1 text, 3:1 icons / dots / rings, light and dark).
+  The five quality colors are a separate light / dark palette (`QualityPalette`) because one set cannot reach 3:1 on both. Status never relies on color
+  alone (collected = check mark + ring weight, followed = filled vs outlined star, selected tile = check badge). Touch targets are at least 48 dp,
+  and the About page uses real icons instead of text glyphs.
 - **Assets** (fish data, pictures, icons) come from the game *Party Animals*; About links to its Steam page. There is no web "source page" link any more.
 
 ## Project layout

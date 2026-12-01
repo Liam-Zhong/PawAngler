@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -87,6 +88,7 @@ fun ShareDialog(fishList: List<Fish>, done: Set<String>, onDismiss: () -> Unit) 
         stroke = cs.outlineVariant.toArgb(),
         text = cs.onSurface.toArgb(),
         accent = cs.primary.toArgb(),
+        quality = LocalQualityPalette.current.colors.map { it.toArgb() },
     )
     val bitmap by produceState<Bitmap?>(initialValue = null, done, colors) {
         value = withContext(Dispatchers.Default) { renderShareCard(ctx, fishList, done, colors) }
@@ -207,7 +209,8 @@ private fun PercentTip(
     }
     Box(
         modifier
-            .clip(RoundedCornerShape(8.dp))
+            .heightIn(min = 48.dp)
+            .clip(MaterialTheme.shapes.small)
             .clickable(onClickLabel = stringResource(R.string.stats_show_numbers)) { shown = !shown }
             .padding(horizontal = 6.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
@@ -215,7 +218,7 @@ private fun PercentTip(
         Text(percent, style = style.merge(TabularNums), color = color)
         if (shown) {
             Popup(popupPositionProvider = TipPositionProvider, onDismissRequest = { shown = false }) {
-                Surface(shape = RoundedCornerShape(8.dp), color = cs.inverseSurface, shadowElevation = 4.dp) {
+                Surface(shape = MaterialTheme.shapes.small, color = cs.inverseSurface, shadowElevation = 4.dp) {
                     Text(
                         tip,
                         style = MaterialTheme.typography.labelMedium.merge(TabularNums),
@@ -250,7 +253,7 @@ private fun ProgressRing(ratio: Float, percent: String, tip: String, modifier: M
 @Composable
 private fun StatsRow(label: String, value: Int, total: Int, color: Color? = null) {
     val ratio = if (total == 0) 0f else value.toFloat() / total
-    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.bodyMedium, maxLines = 1, modifier = Modifier.width(76.dp))
         LinearProgressIndicator(
             progress = { ratio },
@@ -279,6 +282,7 @@ fun StatsSheet(fishList: List<Fish>, done: Set<String>, onOpenFish: (Fish) -> Un
     val stats = remember(fishList, done) { computeStats(fishList, done) }
     val ins = remember(fishList, done) { computeInsights(fishList, done) }
     val ratio = if (stats.qualitiesTotal == 0) 0f else stats.qualitiesCaught.toFloat() / stats.qualitiesTotal
+    val qualityColors = LocalQualityPalette.current.colors
 
     val sheetState = rememberAppModalBottomSheetState()
     val isExpanded = sheetState.currentValue == SheetValue.Expanded ||
@@ -315,7 +319,7 @@ fun StatsSheet(fishList: List<Fish>, done: Set<String>, onOpenFish: (Fish) -> Un
 
                 StatsTitle(stringResource(R.string.stats_per_quality))
                 for (q in 0 until QUALITY_COUNT) {
-                    StatsRow(labels.quality(q), stats.perQuality[q], stats.speciesTotal, QUALITY_COLORS[q])
+                    StatsRow(labels.quality(q), stats.perQuality[q], stats.speciesTotal, qualityColors[q])
                 }
 
                 StatsTitle(stringResource(R.string.stats_by_season))

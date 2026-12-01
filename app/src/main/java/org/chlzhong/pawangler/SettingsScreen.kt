@@ -29,6 +29,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -205,7 +207,7 @@ private fun PrefRow(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val cs = MaterialTheme.colorScheme
-    val alpha = if (enabled) 1f else 0.5f
+    val alpha = if (enabled) 1f else DISABLED_ALPHA
     Row(
         modifier
             .fillMaxWidth()
@@ -445,7 +447,7 @@ private fun AboutPage(onNavigate: (String) -> Unit) {
     ) {
         // A compact identity banner, followed by icon-led information rows inspired by AntennaPod's About page.
         Card(
-            shape = RoundedCornerShape(20.dp),
+            shape = MaterialTheme.shapes.large,
             colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
         ) {
             Row(
@@ -455,7 +457,7 @@ private fun AboutPage(onNavigate: (String) -> Unit) {
                 Image(
                     painter = painterResource(R.drawable.pawangler_about_icon),
                     contentDescription = null,
-                    modifier = Modifier.size(72.dp).clip(RoundedCornerShape(18.dp)),
+                    modifier = Modifier.size(72.dp).clip(MaterialTheme.shapes.large),
                 )
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -478,20 +480,20 @@ private fun AboutPage(onNavigate: (String) -> Unit) {
 
         Column(Modifier.fillMaxWidth()) {
             AboutInfoRow(
-                symbol = "✦",
+                icon = Icons.Filled.Person,
                 title = stringResource(R.string.about_author),
                 summary = stringResource(R.string.about_author_sum),
             )
             HorizontalDivider(color = cs.outlineVariant)
             AboutInfoRow(
-                symbol = "↗",
+                icon = OpenInNewIcon,
                 title = stringResource(R.string.about_credits),
                 summary = stringResource(R.string.about_credits_sum),
                 onClick = { openUrl(ctx, PARTY_ANIMALS_STEAM_URL) },
             )
             HorizontalDivider(color = cs.outlineVariant)
             AboutInfoRow(
-                symbol = "⌘",
+                icon = DescriptionIcon,
                 title = stringResource(R.string.about_licenses),
                 summary = stringResource(R.string.about_licenses_sum),
                 onClick = { onNavigate(SettingsPage.LICENSES) },
@@ -511,7 +513,7 @@ private fun AboutPage(onNavigate: (String) -> Unit) {
 
 @Composable
 private fun AboutInfoRow(
-    symbol: String,
+    icon: ImageVector,
     title: String,
     summary: String,
     onClick: (() -> Unit)? = null,
@@ -527,7 +529,7 @@ private fun AboutInfoRow(
             Modifier.size(40.dp).clip(CircleShape).background(cs.secondaryContainer),
             contentAlignment = Alignment.Center,
         ) {
-            Text(symbol, style = MaterialTheme.typography.titleMedium, color = cs.onSecondaryContainer)
+            Icon(icon, contentDescription = null, tint = cs.onSecondaryContainer, modifier = Modifier.size(24.dp))
         }
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -535,7 +537,7 @@ private fun AboutInfoRow(
             Text(summary, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
         }
         if (onClick != null) {
-            Text("›", style = MaterialTheme.typography.headlineSmall, color = cs.onSurfaceVariant)
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = cs.onSurfaceVariant)
         }
     }
 }

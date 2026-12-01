@@ -57,6 +57,8 @@ data class ShareColors(
     val stroke: Int,
     val text: Int,
     val accent: Int,
+    /** One color per quality; defaults to the classic palette, the dialog passes the one of the current theme. */
+    val quality: List<Int> = QUALITY_COLORS.map { it.toArgb() },
 )
 
 private fun paint(size: Float, color: Int, tf: Typeface?, bold: Boolean, align: Paint.Align) =
@@ -131,7 +133,7 @@ fun renderShareCard(ctx: Context, fishList: List<Fish>, done: Set<String>, cols:
     c.text(ctx.getString(R.string.share_by_quality), 80f, 730f, 38f, cols.text, tf)
     for (i in 0 until QUALITY_COUNT) {
         val y = 795f + i * 50f
-        val col = QUALITY_COLORS[i].toArgb()
+        val col = cols.quality[i]
         c.drawCircle(100f, y - 12f, 14f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = col })
         c.text(labels.quality(i), 135f, y, 32f, cols.text, tf)
         val r = if (st.speciesTotal == 0) 0f else st.perQuality[i].toFloat() / st.speciesTotal
@@ -162,7 +164,7 @@ fun renderShareCard(ctx: Context, fishList: List<Fish>, done: Set<String>, cols:
         val bestLabel = ctx.getString(R.string.share_best_quality)
         c.text(bestLabel, 360f, 1356f, 38f, cols.text, tf)
         val lw = paint(38f, cols.text, tf, false, Paint.Align.LEFT).measureText(bestLabel)
-        c.text(labels.quality(top.quality), 360f + lw, 1356f, 38f, QUALITY_COLORS[top.quality].toArgb(), tf, true)
+        c.text(labels.quality(top.quality), 360f + lw, 1356f, 38f, cols.quality[top.quality], tf, true)
     }
 
     c.text(ctx.getString(R.string.share_footer), w / 2f, 1468f, 28f, cols.text, tf, align = Paint.Align.CENTER)

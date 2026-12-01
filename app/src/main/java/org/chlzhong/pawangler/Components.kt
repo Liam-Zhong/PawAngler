@@ -26,9 +26,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Star as StarOutlined
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -109,17 +111,18 @@ fun FishImage(fish: Fish, quality: Int, colored: Boolean, modifier: Modifier = M
     )
 }
 
-/** Collected: solid quality color; not collected: a uniform gray outline. */
+/** Collected: solid quality color; not collected: an outline in the theme's outline color (3:1 on the card, so it never vanishes). */
 @Composable
-fun QualityDots(mask: Int, size: Dp = 7.dp) {
-    val gray = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)
-    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+fun QualityDots(mask: Int, size: Dp = 8.dp) {
+    val gray = MaterialTheme.colorScheme.outline
+    val colors = LocalQualityPalette.current.colors
+    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         for (q in 0 until QUALITY_COUNT) {
             val on = mask and (1 shl q) != 0
             Box(
                 Modifier.size(size).clip(CircleShape)
                     .then(
-                        if (on) Modifier.background(QUALITY_COLORS[q])
+                        if (on) Modifier.background(colors[q])
                         else Modifier.border(1.dp, gray, CircleShape)
                     )
             )
@@ -182,12 +185,21 @@ fun FishCard(
                 }
             }
         }
+        // Decorative overlays (the card's own description already says "complete" / "followed").
+        if (complete) {
+            Icon(
+                Icons.Filled.CheckCircle,
+                contentDescription = null,
+                tint = cs.primary,
+                modifier = Modifier.align(Alignment.TopStart).padding(6.dp).size(18.dp),
+            )
+        }
         if (starred) {
             Icon(
                 Icons.Filled.Star,
                 contentDescription = null,
                 tint = cs.primary,
-                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(16.dp),
+                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(18.dp),
             )
         }
     }
@@ -210,7 +222,7 @@ private fun ConditionChip(label: String, @DrawableRes icon: Int?) {
     Row(
         Modifier
             .clip(CircleShape)
-            .background(cs.secondaryContainer.copy(alpha = 0.75f))
+            .background(cs.secondaryContainer)
             .padding(start = if (icon != null) 8.dp else 12.dp, end = 12.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -226,13 +238,11 @@ private fun ConditionChip(label: String, @DrawableRes icon: Int?) {
 @Composable
 private fun ConditionGroup(title: String, content: @Composable () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(20.dp)
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
+            .clip(MaterialTheme.shapes.large)
             .background(cs.surfaceContainerHigh)
-            .border(1.dp, cs.outlineVariant.copy(alpha = 0.6f), shape)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -266,7 +276,8 @@ private fun QualityBadge(
     onToggle: () -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
-    val color = QUALITY_COLORS[q]
+    val palette = LocalQualityPalette.current
+    val color = palette.colors[q]
     Column(
         modifier
             .clip(MaterialTheme.shapes.medium)
@@ -280,7 +291,7 @@ private fun QualityBadge(
                     .fillMaxSize()
                     .clip(CircleShape)
                     .background(if (collected) color.copy(alpha = 0.18f) else cs.surfaceContainer)
-                    .border(3.dp, if (collected) color else color.copy(alpha = 0.5f), CircleShape)
+                    .border(if (collected) 3.dp else 2.dp, color, CircleShape)
                     .padding(7.dp),
             ) { FishImage(fish, q, collected || !grayscale, Modifier.fillMaxSize()) }
             if (collected) {
@@ -293,7 +304,7 @@ private fun QualityBadge(
                         .border(1.5.dp, cs.surfaceContainerHighest, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Check, contentDescription = null, tint = QUALITY_ON_COLORS[q], modifier = Modifier.size(12.dp))
+                    Icon(Icons.Filled.Check, contentDescription = null, tint = palette.onColors[q], modifier = Modifier.size(12.dp))
                 }
             }
         }
@@ -368,7 +379,7 @@ fun FishDetail(
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // 1. Hero panel: framed fish picture + name + progress, then the quality tracker.
-        val heroShape = RoundedCornerShape(28.dp)
+        val heroShape = MaterialTheme.shapes.extraLarge
         Column(
             Modifier
                 .fillMaxWidth()
@@ -380,11 +391,10 @@ fun FishDetail(
                 Box(
                     Modifier
                         .size(88.dp)
-                        .clip(RoundedCornerShape(22.dp))
+                        .clip(MaterialTheme.shapes.large)
                         // The same tones as the grid cards (collected = primary container, otherwise the neutral card tone),
                         // so the picture reads as part of the card instead of a white sticker.
                         .background(if (complete) cs.primaryContainer else cs.surfaceContainer)
-                        .border(1.dp, cs.outlineVariant.copy(alpha = 0.4f), RoundedCornerShape(22.dp))
                         .padding(6.dp),
                 ) { FishImage(fish, displayQuality(fish, done), complete || !grayscale, Modifier.fillMaxSize()) }
                 Spacer(Modifier.width(14.dp))
@@ -410,9 +420,9 @@ fun FishDetail(
                 }
                 IconButton(onClick = onStar) {
                     Icon(
-                        Icons.Filled.Star,
+                        if (starred) Icons.Filled.Star else Icons.Outlined.StarOutlined,
                         contentDescription = stringResource(if (starred) R.string.cd_unfollow else R.string.cd_follow),
-                        tint = if (starred) cs.primary else cs.onSurfaceVariant.copy(alpha = 0.4f),
+                        tint = if (starred) cs.primary else cs.onSurfaceVariant,
                     )
                 }
             }

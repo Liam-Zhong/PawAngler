@@ -117,3 +117,31 @@ val DataIcon: ImageVector by lazy {
         }
     }
 }
+
+// ---- icons for the About page ----
+
+/** "Open in new": a bracket with an arrow leaving its top-right corner (opens a web page). */
+val OpenInNewIcon: ImageVector by lazy {
+    materialIcon(name = "Filled.OpenInNew") {
+        materialPath {
+            moveTo(3.0f, 3.0f); lineTo(12.0f, 3.0f); lineTo(12.0f, 5.0f); lineTo(5.0f, 5.0f)
+            lineTo(5.0f, 19.0f); lineTo(19.0f, 19.0f); lineTo(19.0f, 12.0f); lineTo(21.0f, 12.0f)
+            lineTo(21.0f, 21.0f); lineTo(3.0f, 21.0f); close()
+            moveTo(14.0f, 3.0f); lineTo(14.0f, 5.0f); lineTo(17.59f, 5.0f); lineTo(7.76f, 14.83f)
+            lineTo(9.17f, 16.24f); lineTo(19.0f, 6.41f); lineTo(19.0f, 10.0f); lineTo(21.0f, 10.0f)
+            lineTo(21.0f, 3.0f); close()
+        }
+    }
+}
+
+/** "Description": a page with a clipped corner and two text lines (open-source licenses). */
+val DescriptionIcon: ImageVector by lazy {
+    materialIcon(name = "Filled.Description") {
+        materialPath(pathFillType = PathFillType.EvenOdd) {
+            moveTo(6.0f, 2.0f); lineTo(14.0f, 2.0f); lineTo(20.0f, 8.0f); lineTo(20.0f, 20.0f)
+            lineTo(18.0f, 22.0f); lineTo(6.0f, 22.0f); lineTo(4.0f, 20.0f); lineTo(4.0f, 4.0f); close()
+            moveTo(8.0f, 11.0f); horizontalLineToRelative(8.0f); verticalLineToRelative(2.0f); horizontalLineToRelative(-8.0f); close()
+            moveTo(8.0f, 15.0f); horizontalLineToRelative(8.0f); verticalLineToRelative(2.0f); horizontalLineToRelative(-8.0f); close()
+        }
+    }
+}

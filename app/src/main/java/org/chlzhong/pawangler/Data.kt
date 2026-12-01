@@ -11,13 +11,9 @@ import org.json.JSONObject
 
 const val QUALITY_COUNT = 5
 val QUALITY_IDS = listOf("standard", "uncommon", "rare", "epic", "legendary")
+/** The classic quality colors, kept as the share card's fallback. The UI uses the theme-aware, contrast-checked LocalQualityPalette (Colors.kt). */
 val QUALITY_COLORS = listOf(
     Color(0xFFB0B0B0), Color(0xFF4CAF50), Color(0xFF2196F3), Color(0xFF9C27B0), Color(0xFFFFB300)
-)
-
-/** Readable content color (the check mark) on top of each QUALITY_COLORS entry: dark on the light ones, white on purple. */
-val QUALITY_ON_COLORS = listOf(
-    Color(0xFF1F1F1F), Color(0xFF10210F), Color(0xFF06223A), Color(0xFFFFFFFF), Color(0xFF2B1D00)
 )
 
 /** Content languages available in data/*.json. UI strings live in res/values*/strings.xml. */
