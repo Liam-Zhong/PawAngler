@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Condition icon "season_spring": single path, normalized to a padded square so every icon has the same optical size. Tinted by the UI. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="542.72"
+    android:viewportHeight="542.72">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M527.36,47.36 C527.36,155.46 450.76,245.66 348.96,266.76 C341.06,208.66 314.96,156.36 276.46,115.86 C316.56,55.36 385.26,15.36 463.36,15.36 L495.36,15.36 C513.06,15.36 527.36,29.66 527.36,47.36 Z M15.36,111.36 C15.36,93.66 29.66,79.36 47.36,79.36 L79.36,79.36 C203.06,79.36 303.36,179.66 303.36,303.36 L303.36,495.36 C303.36,513.06 289.06,527.36 271.36,527.36 C253.66,527.36 239.36,513.06 239.36,495.36 L239.36,335.36 C115.66,335.36 15.36,235.06 15.36,111.36 Z" />
+</vector>

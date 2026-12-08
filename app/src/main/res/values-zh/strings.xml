@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">爪爪钓客</string>
+    <string name="app_full_name">PawAngler: 爪爪钓客</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_done">完成</string>
+    <string name="action_close">关闭</string>
+    <string name="action_clear">清除</string>
+    <string name="action_retry">重试</string>
+    <string name="action_undo">撤销</string>
+    <string name="action_share">分享</string>
+    <string name="action_reset">重置</string>
+    <string name="action_restore">恢复</string>
+    <string name="cd_back">返回</string>
+    <string name="list_sep">、</string>
+    <string name="quality_standard">标准</string>
+    <string name="quality_uncommon">非凡</string>
+    <string name="quality_rare">稀有</string>
+    <string name="quality_epic">史诗</string>
+    <string name="quality_legendary">传奇</string>
+    <string name="loc_boulder">巨石</string>
+    <string name="loc_dock">码头</string>
+    <string name="loc_ice_hole">冰洞</string>
+    <string name="loc_midstream">河中央</string>
+    <string name="loc_pond">池塘</string>
+    <string name="loc_river_bend">河湾</string>
+    <string name="loc_riverside">岸边</string>
+    <string name="loc_wreckage">沉船</string>
+    <string name="season_spring">春天</string>
+    <string name="season_summer">夏天</string>
+    <string name="season_autumn">秋天</string>
+    <string name="season_winter">冬天</string>
+    <string name="weather_foggy">雾天</string>
+    <string name="weather_heavy_rain">大雨</string>
+    <string name="weather_heavy_snow">大雪</string>
+    <string name="weather_light_rain">小雨</string>
+    <string name="weather_light_snow">小雪</string>
+    <string name="weather_meteor_shower">流星雨</string>
+    <string name="weather_sunny">晴天</string>
+    <string name="time_dawn">清晨</string>
+    <string name="time_morning">上午</string>
+    <string name="time_afternoon">下午</string>
+    <string name="time_dusk">黄昏</string>
+    <string name="time_night">深夜</string>
+    <string name="time_after_midnight">凌晨</string>
+    <string name="rod_lure">路亚</string>
+    <string name="rod_pond">池钓</string>
+    <string name="rod_simple">简易</string>
+    <string name="gear_light">轻型</string>
+    <string name="gear_heavy">重型</string>
+    <string name="status_all">全部</string>
+    <string name="status_complete">已集齐</string>
+    <string name="status_incomplete">未集齐</string>
+    <string name="status_starred">已关注</string>
+    <string name="cd_view_stats">查看收集统计</string>
+    <string name="cd_search">搜索</string>
+    <string name="cd_exit_search">退出搜索</string>
+    <string name="cd_sort">排序</string>
+    <string name="cd_settings">设置</string>
+    <string name="cd_clear_query">清除搜索词</string>
+    <string name="search_hint">搜索名称或拼音</string>
+    <string name="sort_alphabet">首字母</string>
+    <string name="sort_fight">搏斗难度</string>
+    <string name="sort_game">游戏内顺序</string>
+    <string name="sort_fight_desc">倒序（由难到易）</string>
+    <string name="load_failed">数据加载失败</string>
+    <string name="detail_empty">选择一条鱼查看详情</string>
+    <string name="fish_cd" formatted="true">%1$s，已收集 %2$d/%3$d 个品质</string>
+    <string name="fish_cd_complete">，已集齐</string>
+    <string name="fish_cd_starred">，已关注</string>
+    <string name="msg_all_collected" formatted="true">已将「%1$s」的全部品质标为已收集</string>
+    <string name="msg_cleared" formatted="true">已清空「%1$s」的收集记录</string>
+    <string name="msg_no_progress">当前没有收集记录</string>
+    <string name="msg_restored">已从备份恢复</string>
+    <string name="msg_reset_done">已重置全部收集进度</string>
+    <string name="msg_backup_exported">备份已导出</string>
+    <string name="msg_export_failed">导出失败，请换一个位置重试</string>
+    <string name="msg_restore_failed" formatted="true">无法恢复：%1$s</string>
+    <string name="reason_not_backup">不是 PawAngler 备份文件</string>
+    <string name="reason_unsupported">备份文件版本不受支持</string>
+    <string name="reason_unreadable">文件格式不正确</string>
+    <string name="detail_new">新</string>
+    <string name="detail_progress" formatted="true">已收集 %1$d / %2$d · 搏斗 Lv.%3$d</string>
+    <string name="cd_unfollow">取消关注</string>
+    <string name="cd_follow">关注</string>
+    <string name="detail_aliases_show">品质别名与说明</string>
+    <string name="detail_aliases_hide">收起品质别名</string>
+    <string name="info_time">时间</string>
+    <string name="info_weather">天气</string>
+    <string name="info_season">季节</string>
+    <string name="info_rod">鱼竿</string>
+    <string name="info_gear">配件</string>
+    <string name="action_collect_all">全部收集</string>
+    <string name="action_clear_collection">清空收集</string>
+    <string name="section_fight" formatted="true">搏斗 Lv.%1$d</string>
+    <string name="section_tab" formatted="true">页签 %1$d</string>
+    <string name="section_tab_fish">鱼类</string>
+    <string name="section_tab_other">其他</string>
+    <string name="section_other">其他</string>
+    <string name="facet_conditions">季节 · 时间 · 天气</string>
+    <string name="facet_location">地点</string>
+    <string name="facet_gear">鱼竿与配件</string>
+    <string name="facet_status">状态</string>
+    <string name="facet_clear_all">清除全部</string>
+    <string name="cd_filter">筛选</string>
+    <string name="cd_filter_close">收起筛选</string>
+    <string name="cd_remove" formatted="true">移除%1$s</string>
+    <string name="filter_showing" formatted="true">显示 %1$d 种</string>
+    <string name="filter_hint">按游戏里当前的季节、时间、天气勾选，就是“现在能钓到什么”。</string>
+    <string name="empty_search" formatted="true">没有找到「%1$s」</string>
+    <string name="empty_filters">没有符合条件的鱼</string>
+    <string name="empty_none_complete">还没有集齐的鱼</string>
+    <string name="empty_all_complete">所有鱼都已集齐</string>
+    <string name="empty_none_starred">还没有关注的鱼，在详情里点星标即可关注</string>
+    <string name="empty_relax">试试放宽筛选条件</string>
+    <string name="empty_clear">清除筛选</string>
+    <string name="stats_title">收集统计</string>
+    <string name="stats_qualities" formatted="true">%1$d / %2$d 品质</string>
+    <string name="stats_per_quality">各品质</string>
+    <string name="stats_near">只差一档集齐</string>
+    <string name="stats_missing" formatted="true">缺 %1$s</string>
+    <string name="stats_by_season">按季节</string>
+    <string name="stats_by_location">按地点</string>
+    <string name="share_title">分享卡片</string>
+    <string name="cd_share_preview">分享卡片预览</string>
+    <string name="share_subtitle">我的钓鱼收集</string>
+    <string name="share_caught">已钓到品质</string>
+    <string name="share_total" formatted="true">/ %1$d 品质</string>
+    <string name="share_complete_line" formatted="true">集齐 %1$d/%2$d 种 · 已钓到 %3$d 种</string>
+    <string name="share_by_quality">各品质收集</string>
+    <string name="share_top">当前最高搏斗等级</string>
+    <string name="share_none">还没有收集记录</string>
+    <string name="share_no_image">暂无本地图片</string>
+    <string name="share_fight" formatted="true">搏斗等级 Lv.%1$d/6</string>
+    <string name="share_best_quality">最高品质\u0020</string>
+    <string name="share_footer">PawAngler · 个人收集记录</string>
+    <string name="share_chooser">分享我的爪爪钓客图鉴</string>
+    <string name="reset_title">重置收集进度？</string>
+    <string name="reset_body" formatted="true">将清空全部 %1$d 种鱼的收集记录（关注列表不受影响）。重置后可在提示条中立即撤销。</string>
+    <string name="restore_title">恢复这份备份？</string>
+    <string name="restore_summary" formatted="true">备份中有 %1$d 个已收集品质、%2$d 条关注</string>
+    <string name="restore_ignored" formatted="true">（另有 %1$d 项无法识别，已忽略）</string>
+    <string name="restore_replace" formatted="true">。\n\n恢复会用备份替换当前的 %1$d 个已收集品质和关注列表；恢复后可在提示条中撤销。</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_appearance_sum">主题、颜色和语言</string>
+    <string name="settings_display">显示</string>
+    <string name="settings_display_sum">卡片大小、网格与排序</string>
+    <string name="settings_behavior">操作</string>
+    <string name="settings_behavior_sum">搜索、触感反馈与快速定位</string>
+    <string name="settings_data">数据与分享</string>
+    <string name="settings_data_sum">备份、恢复、分享卡片与重置</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_about_sum">版本、致谢与开源许可</string>
+    <string name="cat_app">应用</string>
+    <string name="pref_selected" formatted="true">当前：%1$s</string>
+    <string name="pref_theme">主题</string>
+    <string name="dialog_choose_theme">选择主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="pref_pure_black">纯黑深色主题</string>
+    <string name="pref_pure_black_sum">深色模式下使用纯黑背景（OLED 屏幕更省电）</string>
+    <string name="pref_dynamic">动态取色</string>
+    <string name="pref_dynamic_sum">跟随系统壁纸取色</string>
+    <string name="pref_dynamic_unsupported">需要 Android 12 及以上</string>
+    <string name="pref_language">语言</string>
+    <string name="dialog_choose_language">选择语言</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="cat_cards">鱼卡片</string>
+    <string name="pref_card_size">卡片大小</string>
+    <string name="dialog_choose_card_size">选择卡片大小</string>
+    <string name="card_compact">紧凑</string>
+    <string name="card_standard">标准</string>
+    <string name="card_large">大图</string>
+    <string name="pref_show_dots">显示收集圆点</string>
+    <string name="pref_show_dots_sum">在每张卡片上显示五个品质圆点</string>
+    <string name="pref_grayscale">未集齐的鱼显示为灰色</string>
+    <string name="pref_grayscale_sum">五档品质全部收集后才显示完整色彩</string>
+    <string name="cat_sorting">排序</string>
+    <string name="pref_sort">排序方式</string>
+    <string name="dialog_choose_sort">选择排序方式</string>
+    <string name="pref_fight_desc">由难到易</string>
+    <string name="pref_fight_desc_sum">仅在按搏斗难度排序时生效</string>
+    <string name="pref_start_search">启动时进入搜索</string>
+    <string name="pref_start_search_sum">打开应用时直接显示搜索框</string>
+    <string name="pref_alphabet_index">快速定位索引</string>
+    <string name="pref_alphabet_index_sum">滚动列表时在右侧显示索引条</string>
+    <string name="pref_haptics">触感反馈</string>
+    <string name="pref_haptics_sum">使用索引和筛选按钮时轻微震动</string>
+    <string name="cat_backup">备份</string>
+    <string name="pref_export">导出备份</string>
+    <string name="pref_export_sum">把收集进度和关注列表保存为 JSON 文件</string>
+    <string name="pref_restore">从备份恢复</string>
+    <string name="pref_restore_sum">用备份文件替换当前进度</string>
+    <string name="pref_last_backup" formatted="true">上次备份：%1$s</string>
+    <string name="pref_never_backup">尚未备份</string>
+    <string name="backup_privacy">备份是由你自行保管的 JSON 文件，不需要账号，也不会上传任何数据。</string>
+    <string name="cat_share">分享</string>
+    <string name="pref_share_card">分享卡片</string>
+    <string name="pref_share_card_sum">生成收集进度的图片</string>
+    <string name="cat_reset">重置</string>
+    <string name="pref_reset">重置收集进度</string>
+    <string name="pref_reset_sum">清空全部收集记录（关注列表保留）</string>
+    <string name="about_version" formatted="true">版本 %1$s</string>
+    <string name="about_author">作者</string>
+    <string name="about_author_sum">Tuffy</string>
+    <string name="about_privacy_title">隐私</string>
+    <string name="about_disclaimer_title">免责声明</string>
+    <string name="about_description">《猛兽派对》（Party Animals）钓鱼收集记录工具：记录每种鱼的每档品质，按季节、时间、天气和地点筛选，并分享你的进度。</string>
+    <string name="about_disclaimer">《猛兽派对》及其名称、角色、美术和其他素材的版权属于其权利人。鱼类资料可能与游戏最新版本不一致，仅供参考。</string>
+    <string name="about_privacy">本应用不收集、不上传任何个人数据；收集进度和设置只保存在你的设备上，备份文件由你自行保管。</string>
+    <string name="about_credits">游戏素材</string>
+    <string name="about_credits_sum">鱼类资料、图片和图标均来自《猛兽派对》（Party Animals）官方游戏。</string>
+    <string name="about_licenses">开源许可</string>
+    <string name="about_licenses_sum">PawAngler 使用的开源库</string>
+    <string name="licenses_title">开源许可</string>
+    <string name="licenses_search">搜索开源库</string>
+    <string name="licenses_none">没有匹配的开源库</string>
+    <string name="licenses_footer">设置界面的设计参考了 Aegis Authenticator（GPL-3.0），本应用不包含 Aegis 的任何代码。</string>
+    <string name="group_active_time">出没时间</string>
+    <string name="group_active_spot">出没地点</string>
+    <string name="group_active_weather">出没天气</string>
+    <string name="group_rod_gear">鱼竿与配件</string>
+    <string name="lore_more">展开</string>
+    <string name="lore_less">收起</string>
+    <string name="cat_filtering">筛选</string>
+    <string name="cat_general">通用</string>
+    <string name="pref_live_filter">实时筛选</string>
+    <string name="pref_live_filter_sum">把「时间」筛选锁定为游戏当前时段（游戏内一天 = 现实 1 小时，分为 6 个 10 分钟时段），并默认选中「未集齐」</string>
+    <string name="live_banner">实时筛选：现在是%1$s，%2$d 分钟后切换</string>
+    <string name="list_separator">、</string>
+    <string name="pref_live_season">季节筛选</string>
+    <string name="pref_live_season_sum">%1$s · 与实时筛选一起生效</string>
+    <string name="pref_season_none">不限季节</string>
+    <string name="dialog_choose_seasons">选择季节</string>
+    <string name="dialog_choose_seasons_msg">选择游戏当前所处的季节。开启实时筛选后，只显示这些季节的鱼，并同时按当前时段筛选。</string>
+    <string name="live_season_banner">实时筛选：季节已设为%1$s（可在设置中修改）</string>
+    <string name="stats_tap_hint">点按百分比查看具体数字</string>
+    <string name="stats_show_numbers">显示具体数字</string>
+</resources>

@@ -1,0 +1,172 @@
+[
+ {
+  "id": "green_bamboo",
+  "name": "新竹",
+  "kind": "lure",
+  "gear": "light",
+  "order": 1,
+  "fish_count": 19,
+  "price_treats": 200,
+  "name_en": "Green Bamboo"
+ },
+ {
+  "id": "hawthorn",
+  "name": "山楂",
+  "kind": "lure",
+  "gear": "light",
+  "order": 2,
+  "fish_count": 26,
+  "price_treats": 350,
+  "name_en": "Hawthorn"
+ },
+ {
+  "id": "golden_ripple",
+  "name": "金波",
+  "kind": "lure",
+  "gear": "light",
+  "order": 3,
+  "fish_count": 26,
+  "price_treats": 700,
+  "name_en": "Golden Ripple"
+ },
+ {
+  "id": "icicle",
+  "name": "冰凌",
+  "kind": "lure",
+  "gear": "light",
+  "order": 4,
+  "fish_count": 30,
+  "price_treats": 2300,
+  "name_en": "Icicle"
+ },
+ {
+  "id": "humble",
+  "name": "寻常",
+  "kind": "lure",
+  "gear": "heavy",
+  "order": 1,
+  "fish_count": 13,
+  "price_treats": 700,
+  "name_en": "Humble"
+ },
+ {
+  "id": "elderwood",
+  "name": "接骨",
+  "kind": "lure",
+  "gear": "heavy",
+  "order": 2,
+  "fish_count": 19,
+  "price_treats": 900,
+  "name_en": "Elderwood"
+ },
+ {
+  "id": "totem",
+  "name": "图腾",
+  "kind": "lure",
+  "gear": "heavy",
+  "order": 3,
+  "fish_count": 23,
+  "price_treats": 1400,
+  "name_en": "Totem"
+ },
+ {
+  "id": "jade_bamboo",
+  "name": "玉竹",
+  "kind": "lure",
+  "gear": "heavy",
+  "order": 4,
+  "fish_count": 25,
+  "price_treats": 2100,
+  "name_en": "Jade Bamboo"
+ },
+ {
+  "id": "golden_tide",
+  "name": "金潮",
+  "kind": "lure",
+  "gear": "heavy",
+  "order": 5,
+  "fish_count": 25,
+  "price_treats": 2450,
+  "name_en": "Golden Tide"
+ },
+ {
+  "id": "frost",
+  "name": "冰霜",
+  "kind": "lure",
+  "gear": "heavy",
+  "order": 6,
+  "fish_count": 28,
+  "price_treats": 3700,
+  "name_en": "Frost"
+ },
+ {
+  "id": "toy_truck",
+  "name": "大黄车",
+  "kind": "lure",
+  "gear": "heavy",
+  "order": 7,
+  "fish_count": 32,
+  "price_treats": 3950,
+  "name_en": "Toy Truck"
+ },
+ {
+  "id": "first_snow",
+  "name": "初雪",
+  "kind": "pond",
+  "gear": "light",
+  "order": 1,
+  "fish_count": 18,
+  "price_treats": 450,
+  "name_en": "First Snow"
+ },
+ {
+  "id": "ducky",
+  "name": "小黄鸭",
+  "kind": "pond",
+  "gear": "light",
+  "order": 2,
+  "fish_count": 20,
+  "price_treats": 1100,
+  "name_en": "Ducky"
+ },
+ {
+  "id": "papyrus",
+  "name": "莎草",
+  "kind": "pond",
+  "gear": "light",
+  "order": 3,
+  "fish_count": 19,
+  "price_treats": 1100,
+  "name_en": "Papyrus"
+ },
+ {
+  "id": "deep_winter",
+  "name": "岁寒",
+  "kind": "pond",
+  "gear": "heavy",
+  "order": 1,
+  "fish_count": 13,
+  "price_treats": 900,
+  "name_en": "Deep Winter"
+ },
+ {
+  "id": "moss",
+  "name": "苔藓",
+  "kind": "pond",
+  "gear": "heavy",
+  "order": 2,
+  "fish_count": 14,
+  "price_treats": 1600,
+  "name_en": "Moss"
+ },
+ {
+  "id": "stick",
+  "name": "树杈子",
+  "kind": "simple",
+  "gear": "light",
+  "order": 1,
+  "fish_count": 11,
+  "price_treats": null,
+  "name_en": "Stick"
+ }
+]
