@@ -121,6 +121,9 @@
     <string name="stats_missing" formatted="true">缺 %1$s</string>
     <string name="stats_by_season">按季节</string>
     <string name="stats_by_location">按地点</string>
+    <string name="stats_species_caught">已钓到鱼种</string>
+    <string name="stats_species_complete">已集齐鱼种</string>
+    <string name="stats_quality_collection">品质收集</string>
     <string name="share_title">分享卡片</string>
     <string name="cd_share_preview">分享卡片预览</string>
     <string name="share_subtitle">我的钓鱼收集</string>

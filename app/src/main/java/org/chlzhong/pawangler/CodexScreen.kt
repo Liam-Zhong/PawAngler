@@ -353,17 +353,15 @@ fun CodexApp(vm: CodexViewModel) {
                 )
             } else {
             TopAppBar(
-                title = {
-                    // Tap the app name to open the collection stats.
-                    Column(
-                        Modifier
-                            .clip(MaterialTheme.shapes.small)
-                            .clickable(enabled = ready && fishList.isNotEmpty(), onClickLabel = stringResource(R.string.cd_view_stats)) { showStats = true }
-                            .padding(vertical = 4.dp),
-                    ) {
-                        // Keep the app brand on its own; collection progress lives in the stats sheet.
-                        Text(stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                navigationIcon = {
+                    // Opens the collection stats sheet.
+                    IconButton(onClick = { showStats = true }, enabled = ready && fishList.isNotEmpty()) {
+                        Icon(StatsIcon, contentDescription = stringResource(R.string.cd_view_stats))
                     }
+                },
+                title = {
+                    // Keep the app brand on its own; collection progress lives in the stats sheet.
+                    Text(stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = cs.surface,

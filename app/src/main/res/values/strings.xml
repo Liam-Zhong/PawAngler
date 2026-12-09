@@ -121,6 +121,9 @@
     <string name="stats_missing" formatted="true">Missing %1$s</string>
     <string name="stats_by_season">By season</string>
     <string name="stats_by_location">By location</string>
+    <string name="stats_species_caught">Species caught</string>
+    <string name="stats_species_complete">Fully completed</string>
+    <string name="stats_quality_collection">Quality collection</string>
     <string name="share_title">Share card</string>
     <string name="cd_share_preview">Share card preview</string>
     <string name="share_subtitle">My fishing collection</string>

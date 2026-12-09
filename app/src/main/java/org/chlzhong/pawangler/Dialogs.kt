@@ -6,8 +6,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -21,6 +23,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.materialIcon
+import androidx.compose.material.icons.materialPath
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -59,9 +63,16 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -237,10 +248,10 @@ private fun ProgressRing(ratio: Float, percent: String, tip: String, modifier: M
     val animated by animateFloatAsState(ratio, tween(durationMillis = 700), label = "ring")
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.matchParentSize()) {
-            val stroke = 12.dp.toPx()
+            val stroke = 10.dp.toPx()
             val d = size.minDimension - stroke
             val topLeft = Offset(stroke / 2, stroke / 2)
-            drawArc(cs.surfaceContainerHighest, -90f, 360f, false, topLeft, Size(d, d), style = Stroke(stroke, cap = StrokeCap.Round))
+            drawArc(cs.secondaryContainer, -90f, 360f, false, topLeft, Size(d, d), style = Stroke(stroke, cap = StrokeCap.Round))
             if (animated > 0f) {
                 drawArc(cs.primary, -90f, 360f * animated, false, topLeft, Size(d, d), style = Stroke(stroke, cap = StrokeCap.Round))
             }
@@ -249,18 +260,80 @@ private fun ProgressRing(ratio: Float, percent: String, tip: String, modifier: M
     }
 }
 
-/** One progress row: label, bar, and only the percentage; the exact "value / total" is in the tap tip. */
+/** Material "bar_chart" icon (not in the core icon set, drawn here like the icons in Icons.kt): the stats button in the top bar. */
+val StatsIcon: ImageVector by lazy {
+    materialIcon(name = "Filled.BarChart") {
+        materialPath {
+            moveTo(5.0f, 9.2f)
+            horizontalLineToRelative(3.0f)
+            verticalLineTo(19.0f)
+            horizontalLineTo(5.0f)
+            close()
+            moveTo(10.6f, 5.0f)
+            horizontalLineToRelative(2.8f)
+            verticalLineToRelative(14.0f)
+            horizontalLineToRelative(-2.8f)
+            close()
+            moveTo(16.2f, 13.0f)
+            horizontalLineTo(19.0f)
+            verticalLineToRelative(6.0f)
+            horizontalLineToRelative(-2.8f)
+            close()
+        }
+    }
+}
+
+/**
+ * Width of a column of [texts] set in [style] (plus a little slack), capped at [max]. Every row of every section uses the
+ * same widths, so the bars line up and nothing is clipped, whatever the language or the system font size.
+ */
 @Composable
-private fun StatsRow(label: String, value: Int, total: Int, color: Color? = null) {
+private fun rememberColumnWidth(texts: List<String>, style: TextStyle, max: Dp): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(texts, style, density) {
+        val widest = texts.maxOfOrNull { measurer.measure(it, style = style, maxLines = 1).size.width } ?: 0
+        (with(density) { widest.toDp() } + 4.dp).coerceAtMost(max)
+    }
+}
+
+/** One progress row: label, bar and the exact "collected / total" count. */
+@Composable
+private fun StatsRow(
+    label: String,
+    value: Int,
+    total: Int,
+    labelWidth: Dp,
+    countWidth: Dp,
+    countStyle: TextStyle,
+    color: Color? = null,
+) {
     val ratio = if (total == 0) 0f else value.toFloat() / total
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, maxLines = 1, modifier = Modifier.width(76.dp))
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 40.dp).semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.width(labelWidth),
+        )
+        Spacer(Modifier.width(12.dp))
         LinearProgressIndicator(
             progress = { ratio },
             color = color ?: MaterialTheme.colorScheme.primary,
-            modifier = Modifier.weight(1f).padding(end = 4.dp).height(8.dp).clip(RoundedCornerShape(4.dp)),
+            modifier = Modifier.weight(1f).height(8.dp).clip(RoundedCornerShape(4.dp)),
         )
-        PercentTip(percentOf(value, total), "$value / $total", Modifier.width(64.dp))
+        Spacer(Modifier.width(12.dp))
+        Text(
+            "$value / $total",
+            style = countStyle,
+            maxLines = 1,
+            textAlign = TextAlign.End,
+            modifier = Modifier.width(countWidth),
+        )
     }
 }
 
@@ -270,8 +343,72 @@ private fun StatsTitle(text: String) {
         text,
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
+        modifier = Modifier.padding(start = 4.dp, top = 16.dp, bottom = 8.dp),
     )
+}
+
+/** A titled group of rows on a Material 3 surface container. */
+@Composable
+private fun StatsSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+    StatsTitle(title)
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), content = content)
+    }
+}
+
+/** One headline number. Label and value share a line; with a large system font they are stacked so neither gets squeezed. */
+@Composable
+private fun StatsMetric(label: String, value: String, emphasized: Boolean = false) {
+    val cs = MaterialTheme.colorScheme
+    val valueStyle = MaterialTheme.typography.titleSmall.merge(TabularNums)
+    val valueColor = if (emphasized) cs.primary else cs.onSurface
+    val labelStyle = MaterialTheme.typography.bodyMedium
+    if (LocalDensity.current.fontScale > 1.15f) {
+        Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
+            Text(label, style = labelStyle, color = cs.onSurfaceVariant)
+            Text(value, style = valueStyle, color = valueColor)
+        }
+    } else {
+        Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = labelStyle, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+            Spacer(Modifier.width(8.dp))
+            Text(value, style = valueStyle, color = valueColor, maxLines = 1, softWrap = false)
+        }
+    }
+}
+
+/** The headline card: overall progress ring plus species caught, species fully completed and qualities collected. */
+@Composable
+private fun StatsOverview(stats: ShareStats) {
+    val ratio = if (stats.qualitiesTotal == 0) 0f else stats.qualitiesCaught.toFloat() / stats.qualitiesTotal
+    Surface(
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            ProgressRing(
+                ratio = ratio,
+                percent = percentOf(stats.qualitiesCaught, stats.qualitiesTotal),
+                tip = stringResource(R.string.stats_qualities, stats.qualitiesCaught, stats.qualitiesTotal),
+                modifier = Modifier.size(80.dp),
+            )
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                StatsMetric(stringResource(R.string.stats_species_caught), "${stats.speciesAny} / ${stats.speciesTotal}")
+                StatsMetric(stringResource(R.string.stats_species_complete), "${stats.speciesComplete} / ${stats.speciesTotal}")
+                StatsMetric(
+                    stringResource(R.string.stats_quality_collection),
+                    "${stats.qualitiesCaught} / ${stats.qualitiesTotal}",
+                    emphasized = true,
+                )
+            }
+        }
+    }
 }
 
 /** Collection stats sheet, counted in qualities: overall ring, progress per quality, by season / location, fish one quality short. */
@@ -281,8 +418,23 @@ fun StatsSheet(fishList: List<Fish>, done: Set<String>, onOpenFish: (Fish) -> Un
     val labels = rememberLabels()
     val stats = remember(fishList, done) { computeStats(fishList, done) }
     val ins = remember(fishList, done) { computeInsights(fishList, done) }
-    val ratio = if (stats.qualitiesTotal == 0) 0f else stats.qualitiesCaught.toFloat() / stats.qualitiesTotal
     val qualityColors = LocalQualityPalette.current.colors
+
+    // One shared grid for all rows: the widest label and the widest "collected / total" text of any section.
+    val countStyle = MaterialTheme.typography.labelLarge.merge(TabularNums)
+    val labelWidth = rememberColumnWidth(
+        (0 until QUALITY_COUNT).map { labels.quality(it) } +
+            ins.bySeason.map { labels.season(it.id) } +
+            ins.byLocation.map { labels.location(it.id) },
+        MaterialTheme.typography.bodyMedium,
+        max = 124.dp,
+    )
+    val countWidth = rememberColumnWidth(
+        listOf("${stats.speciesTotal} / ${stats.speciesTotal}") +
+            (ins.bySeason + ins.byLocation).map { "${it.total} / ${it.total}" },
+        countStyle,
+        max = 96.dp,
+    )
 
     val sheetState = rememberAppModalBottomSheetState()
     val isExpanded = sheetState.currentValue == SheetValue.Expanded ||
@@ -300,36 +452,25 @@ fun StatsSheet(fishList: List<Fish>, done: Set<String>, onOpenFish: (Fish) -> Un
             ) {
                 Text(stringResource(R.string.stats_title), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(12.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    // Everything on this page counts qualities (not species), and shows only percentages until you tap one.
-                    ProgressRing(
-                        ratio = ratio,
-                        percent = percentOf(stats.qualitiesCaught, stats.qualitiesTotal),
-                        tip = stringResource(R.string.stats_qualities, stats.qualitiesCaught, stats.qualitiesTotal),
-                        modifier = Modifier.size(96.dp),
-                    )
-                    Spacer(Modifier.width(20.dp))
-                    Text(
-                        stringResource(R.string.stats_tap_hint),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f),
-                    )
+                // Half-expanded: the headline numbers and the five qualities. Everything below them is reached by scrolling.
+                StatsOverview(stats)
+
+                StatsSection(stringResource(R.string.stats_per_quality)) {
+                    for (q in 0 until QUALITY_COUNT) {
+                        StatsRow(labels.quality(q), stats.perQuality[q], stats.speciesTotal, labelWidth, countWidth, countStyle, qualityColors[q])
+                    }
                 }
 
-                StatsTitle(stringResource(R.string.stats_per_quality))
-                for (q in 0 until QUALITY_COUNT) {
-                    StatsRow(labels.quality(q), stats.perQuality[q], stats.speciesTotal, qualityColors[q])
+                StatsSection(stringResource(R.string.stats_by_season)) {
+                    ins.bySeason.forEach { StatsRow(labels.season(it.id), it.collected, it.total, labelWidth, countWidth, countStyle) }
+                }
+                StatsSection(stringResource(R.string.stats_by_location)) {
+                    ins.byLocation.forEach { StatsRow(labels.location(it.id), it.collected, it.total, labelWidth, countWidth, countStyle) }
                 }
 
-                StatsTitle(stringResource(R.string.stats_by_season))
-                ins.bySeason.forEach { StatsRow(labels.season(it.id), it.collected, it.total) }
-                StatsTitle(stringResource(R.string.stats_by_location))
-                ins.byLocation.forEach { StatsRow(labels.location(it.id), it.collected, it.total) }
-
-                if (isExpanded) {
-                    if (ins.nearComplete.isNotEmpty()) {
-                        StatsTitle(stringResource(R.string.stats_near))
+                // Fully expanded only: fish that are one quality short of complete (tap one to open its detail).
+                if (isExpanded && ins.nearComplete.isNotEmpty()) {
+                    StatsSection(stringResource(R.string.stats_near)) {
                         ins.nearComplete.take(12).forEach { n ->
                             Row(
                                 Modifier.fillMaxWidth()
@@ -341,6 +482,7 @@ fun StatsSheet(fishList: List<Fish>, done: Set<String>, onOpenFish: (Fish) -> Un
                                 FishImage(n.fish, displayQuality(n.fish, done), false, Modifier.size(40.dp))
                                 Spacer(Modifier.width(12.dp))
                                 Text(n.fish.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                Spacer(Modifier.width(8.dp))
                                 Text(
                                     stringResource(R.string.stats_missing, labels.quality(n.missingQuality)),
                                     style = MaterialTheme.typography.labelMedium,
@@ -349,7 +491,6 @@ fun StatsSheet(fishList: List<Fish>, done: Set<String>, onOpenFish: (Fish) -> Un
                             }
                         }
                     }
-
                 }
 
                 Spacer(Modifier.height(24.dp).navigationBarsPadding())
