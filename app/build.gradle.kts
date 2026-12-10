@@ -8,7 +8,7 @@ plugins {
 
 // Version and release signing. Everything is optional: without these properties / environment variables a plain debug build still works.
 val appVersionCode = providers.gradleProperty("ciVersionCode").orNull?.toIntOrNull() ?: 2
-val appVersionName = providers.gradleProperty("ciVersionName").orNull ?: "1.0.2"
+val appVersionName = providers.gradleProperty("ciVersionName").orNull ?: "1.0.4"
 val releaseStorePath = providers.environmentVariable("ANDROID_KEYSTORE_PATH").orNull
 val releaseStorePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull
 val releaseStoreType = providers.environmentVariable("ANDROID_KEYSTORE_TYPE").orNull
