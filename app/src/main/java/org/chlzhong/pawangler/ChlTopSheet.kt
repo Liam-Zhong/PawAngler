@@ -11,11 +11,10 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
@@ -47,12 +46,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -61,68 +56,84 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 
 // ---------------------------------------------------------------------------------------------
-// Top sheet: the modal panel that drops down from the top edge (collection stats, filters).
-//
-// Material 3 has no top-sheet component, so this one mirrors the modal bottom sheet exactly, upside down:
-//   * a 32% scrim (tap it, or use TalkBack's "Close" action, to dismiss);
-//   * surfaceContainerLow container, 28dp corners on the free (bottom) edge, at most 640dp wide and 90% of the window high;
-//   * the drag handle on the free edge; drag up anywhere (once the content is scrolled to its end) to dismiss;
-//   * predictive back (Android 14+): the sheet follows the back gesture before it closes; a plain back press on Android 10-13;
-//   * emphasized easing, 400ms in / 200ms out (the Material 3 motion tokens for sheets).
-// The content reaches the status bar edge, with the status bar inset applied inside, the way a bottom sheet handles the
-// navigation bar.
+// Top sheet: a modal panel whose entrance and exit are anchored to the control that opened it.
+// Content scrolling is kept separate from dismissal: only the bottom handle drags the sheet away.
 // ---------------------------------------------------------------------------------------------
 
 private val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
-private const val ENTER_MS = 400
-private const val EXIT_MS = 200
+private const val ENTER_MS = 360
+private const val EXIT_MS = 220
 private const val SCRIM_ALPHA = 0.32f
 private const val MAX_HEIGHT_FRACTION = 0.9f
 private val SHEET_MAX_WIDTH = 640.dp
 
-/** Pushed up by more than this share of its height, the sheet closes when let go. */
-private const val DISMISS_FRACTION = 0.25f
+/** A deliberate handle drag must move this far before a fast flick can dismiss the sheet. */
+private val MIN_FLING_DRAG = 56.dp
+private val MIN_DISMISS_DRAG = 72.dp
+private const val DISMISS_FRACTION = 0.34f
+private val FLING_VELOCITY = 1000.dp
 
 /**
- * A modal sheet that slides down from the top edge. Place it last inside a full-window Box so the scrim covers the top bar.
- * [content] is a column; give its scrolling part `Modifier.weight(1f, fill = false)` so short content wraps and long content
- * scrolls inside the sheet.
+ * A modal panel placed last inside a full-window Box. [origin] is the click point in that Box's
+ * coordinate space, so the panel grows from and returns to the control that opened it.
  */
 @Composable
 internal fun TopSheet(
     visible: Boolean,
     title: String,
+    origin: Offset,
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
     val dismiss by rememberUpdatedState(onDismiss)
-    AnimatedVisibility(visible, enter = fadeIn(tween(ENTER_MS)), exit = fadeOut(tween(EXIT_MS))) {
-        val closeLabel = stringResource(R.string.cd_close_panel)
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(cs.scrim.copy(alpha = SCRIM_ALPHA))
-                .pointerInput(Unit) { detectTapGestures { dismiss() } }
-                .semantics {
-                    contentDescription = closeLabel
-                    onClick(label = closeLabel) { dismiss(); true }
-                },
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val pivot = TransformOrigin(
+            (origin.x / with(LocalDensity.current) { maxWidth.toPx() }).coerceIn(0f, 1f),
+            (origin.y / with(LocalDensity.current) { maxHeight.toPx() }).coerceIn(0f, 1f),
         )
-    }
-    AnimatedVisibility(
-        visible = visible,
-        enter = slideInVertically(tween(ENTER_MS, easing = EmphasizedDecelerate)) { -it },
-        exit = slideOutVertically(tween(EXIT_MS, easing = EmphasizedAccelerate)) { -it },
-    ) {
-        TopSheetSurface(enabled = visible, title = title, onDismiss = { dismiss() }, content = content)
+        AnimatedVisibility(
+            visible = visible,
+            modifier = Modifier.fillMaxSize(),
+            enter = fadeIn(tween(ENTER_MS)),
+            exit = fadeOut(tween(EXIT_MS)),
+        ) {
+            val closeLabel = stringResource(R.string.cd_close_panel)
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(cs.scrim.copy(alpha = SCRIM_ALPHA))
+                    .pointerInput(Unit) { androidx.compose.foundation.gestures.detectTapGestures { dismiss() } }
+                    .semantics {
+                        contentDescription = closeLabel
+                        onClick(label = closeLabel) { dismiss(); true }
+                    },
+            )
+        }
+        AnimatedVisibility(
+            visible = visible,
+            modifier = Modifier.fillMaxSize(),
+            enter = fadeIn(tween(ENTER_MS)) + scaleIn(
+                animationSpec = tween(ENTER_MS, easing = EmphasizedDecelerate),
+                initialScale = 0.82f,
+                transformOrigin = pivot,
+            ),
+            exit = fadeOut(tween(EXIT_MS)) + scaleOut(
+                animationSpec = tween(EXIT_MS, easing = EmphasizedAccelerate),
+                targetScale = 0.82f,
+                transformOrigin = pivot,
+            ),
+        ) {
+            TopSheetSurface(enabled = visible, title = title, onDismiss = { dismiss() }, content = content)
+        }
     }
 }
 
@@ -138,48 +149,31 @@ private fun TopSheetSurface(
     val scope = rememberCoroutineScope()
     val dismiss by rememberUpdatedState(onDismiss)
 
-    // How far a drag has pushed the sheet up (always <= 0), its measured height, and the predictive back progress (0..1).
+    // The sheet follows an intentional handle drag. Content itself is never interpreted as a close gesture.
     var dragOffset by remember { mutableFloatStateOf(0f) }
     var sheetHeight by remember { mutableIntStateOf(0) }
     val backProgress = remember { Animatable(0f) }
-    val flingVelocity = with(density) { 600.dp.toPx() }
+    val flingVelocity = with(density) { FLING_VELOCITY.toPx() }
+    val minFlingDrag = with(density) { MIN_FLING_DRAG.toPx() }
+    val minDismissDrag = with(density) { MIN_DISMISS_DRAG.toPx() }
     val backShift = with(density) { 24.dp.toPx() }
 
-    // Let go: close when pushed far enough or flung upward, otherwise spring back into place.
     val settle: suspend (Float) -> Unit = { velocity ->
-        val pushedFar = sheetHeight > 0 && -dragOffset > sheetHeight * DISMISS_FRACTION
-        if (pushedFar || velocity < -flingVelocity) {
+        val distance = -dragOffset
+        val threshold = maxOf(minDismissDrag, sheetHeight * DISMISS_FRACTION)
+        val pushedFar = distance >= threshold
+        val intentionalFling = distance >= minFlingDrag && velocity < -flingVelocity
+        if (pushedFar || intentionalFling) {
             dismiss()
         } else if (dragOffset != 0f) {
-            animate(dragOffset, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { v, _ -> dragOffset = v }
-        }
-    }
-
-    // Scrolling content gets the gesture first; only what it cannot use (dragging up at its end) moves the sheet, and while
-    // the sheet is pushed up a downward drag first brings it back. Mirrors ModalBottomSheet's nested scrolling.
-    val connection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (source != NestedScrollSource.UserInput || dragOffset >= 0f || available.y <= 0f) return Offset.Zero
-                val used = minOf(available.y, -dragOffset)
-                dragOffset += used
-                return Offset(0f, used)
-            }
-
-            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                if (source != NestedScrollSource.UserInput || available.y >= 0f) return Offset.Zero
-                dragOffset += available.y
-                return Offset(0f, available.y)
-            }
-
-            override suspend fun onPreFling(available: Velocity): Velocity {
-                if (dragOffset >= 0f) return Velocity.Zero
-                settle(available.y)
-                return available
+            animate(dragOffset, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { value, _ ->
+                dragOffset = value
             }
         }
     }
-    val dragState = rememberDraggableState { delta -> dragOffset = (dragOffset + delta).coerceAtMost(0f) }
+    val dragState = rememberDraggableState { delta ->
+        dragOffset = (dragOffset + delta).coerceIn(-sheetHeight.toFloat(), 0f)
+    }
 
     PredictiveBackHandler(enabled = enabled) { progress ->
         try {
@@ -215,29 +209,31 @@ private fun TopSheetSurface(
         ) {
             Column(
                 Modifier
-                    .nestedScroll(connection)
-                    .draggable(dragState, Orientation.Vertical, onDragStopped = { velocity -> settle(velocity) })
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
                     .animateContentSize(spring(stiffness = Spring.StiffnessMediumLow)),
             ) {
                 content()
-                DragHandle(onClose = { dismiss() })
+                DragHandle(
+                    onClose = { dismiss() },
+                    modifier = Modifier.draggable(
+                        state = dragState,
+                        orientation = Orientation.Vertical,
+                        onDragStopped = { velocity -> scope.launch { settle(velocity) } },
+                    ),
+                )
             }
         }
     }
 }
 
-/**
- * The Material 3 drag handle (32 x 4dp) on the sheet's free edge. The whole sheet is draggable, so the handle is only the visual
- * cue; TalkBack users get a "Close" action on it.
- */
+/** The bottom handle is the intentional drag target; scrolling filter content never closes the panel. */
 @Composable
-private fun DragHandle(onClose: () -> Unit) {
+private fun DragHandle(onClose: () -> Unit, modifier: Modifier = Modifier) {
     val cs = MaterialTheme.colorScheme
     val handleLabel = stringResource(R.string.cd_drag_handle)
     val closeLabel = stringResource(R.string.cd_close_panel)
     Box(
-        Modifier
+        modifier
             .fillMaxWidth()
             .height(36.dp)
             .semantics {

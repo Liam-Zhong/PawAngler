@@ -78,7 +78,7 @@ internal class FilterActions(
 //   * the panel reopens on the tab that was used last;
 //   * the two actions sit on the sheet's bottom edge, the part closest to the thumb: "Clear all" and "Show N", which closes
 //     the panel and tells in advance how many fish are left (0 is visible before closing on an empty list);
-//   * drag up, tap the scrim or go back to close it, like any Material sheet;
+//   * drag the bottom handle up, tap the scrim or go back to close it; scrolling the options never dismisses it;
 //   * single conditions are removed without opening the panel, from the chips above the grid.
 // ---------------------------------------------------------------------------------------------
 
@@ -415,6 +415,8 @@ private fun GearOptions(filters: Filters, actions: FilterActions) {
 @Composable
 private fun ConditionOptions(filters: Filters, actions: FilterActions, live: LivePhase?, seasonLocked: Boolean) {
     val labels = rememberLabels()
+    // Weather is the first condition group so the most immediately useful filter is visible without scrolling.
+    FilterSection(stringResource(R.string.info_weather), CAT_WEATHER, WEATHER_ORDER, 4, labels::weather, { it in filters.weathers }, actions.toggleWeather)
     FilterSection(
         title = stringResource(R.string.info_season),
         category = CAT_SEASON,
@@ -445,7 +447,6 @@ private fun ConditionOptions(filters: Filters, actions: FilterActions, live: Liv
         enabled = live == null,
         banner = live?.let { { LiveBanner(stringResource(R.string.live_banner, labels.time(it.id), it.minutesLeft), conditionIcon(CAT_TIME, it.id)) } },
     )
-    FilterSection(stringResource(R.string.info_weather), CAT_WEATHER, WEATHER_ORDER, 4, labels::weather, { it in filters.weathers }, actions.toggleWeather)
     Text(
         stringResource(R.string.filter_hint),
         style = MaterialTheme.typography.labelSmall,

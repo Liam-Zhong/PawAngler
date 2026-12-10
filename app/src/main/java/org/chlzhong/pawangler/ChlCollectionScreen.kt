@@ -63,6 +63,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -134,6 +137,9 @@ fun CollectionScreen(vm: CollectionViewModel) {
     var showReset by rememberSaveable { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) } // the stats top sheet (opened by tapping the app name)
     var showFilters by rememberSaveable { mutableStateOf(false) } // the filter top sheet (top bar button or the "Filter" chip)
+    var statsOrigin by remember { mutableStateOf(Offset.Zero) }
+    var filterButtonOrigin by remember { mutableStateOf(Offset.Zero) }
+    var filterOrigin by remember { mutableStateOf(Offset.Zero) }
     var filterTab by rememberSaveable { mutableIntStateOf(0) } // the filter tab used last: the panel reopens on it
     var settingsPage by rememberSaveable { mutableStateOf<String?>(null) } // null = Settings closed
     // Search: tapping the magnifier turns the top bar into a search field; closing it clears the query.
@@ -174,8 +180,9 @@ fun CollectionScreen(vm: CollectionViewModel) {
         focusManager.clearFocus()
         showStats = true
     }
-    val openFilters: () -> Unit = {
+    val openFilters: (Offset) -> Unit = { origin ->
         focusManager.clearFocus()
+        filterOrigin = origin
         showFilters = true
     }
     // Title + subtitle in the top bar: grows with the system font size so neither line is ever clipped (64dp at 100%).
@@ -294,6 +301,7 @@ fun CollectionScreen(vm: CollectionViewModel) {
                         } else null,
                         enabled = statsReady,
                         onClick = openStats,
+                        modifier = Modifier.onGloballyPositioned { statsOrigin = it.boundsInRoot().center },
                     )
                 },
                 expandedHeight = titleBarHeight,
@@ -306,7 +314,11 @@ fun CollectionScreen(vm: CollectionViewModel) {
                     IconButton(onClick = { searching = true }, enabled = ready) {
                         Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.cd_search))
                     }
-                    IconButton(onClick = openFilters, enabled = ready) {
+                    IconButton(
+                        modifier = Modifier.onGloballyPositioned { filterButtonOrigin = it.boundsInRoot().center },
+                        onClick = { openFilters(filterButtonOrigin) },
+                        enabled = ready,
+                    ) {
                         BadgedBox(badge = {
                             val n = filters.totalCount()
                             if (n > 0) Badge(containerColor = cs.primary, contentColor = cs.onPrimary) { Text("$n") }
@@ -404,10 +416,11 @@ fun CollectionScreen(vm: CollectionViewModel) {
         )
     }
 
-    // The two top sheets drop down over everything above (top bar and status bar included).
+    // The two modal panels animate from the exact control that opened them, over the top bar and status bar.
     TopSheet(
         visible = showStats && statsReady,
         title = stringResource(R.string.stats_title),
+        origin = statsOrigin,
         onDismiss = { showStats = false },
     ) {
         StatsPanel(
@@ -420,6 +433,7 @@ fun CollectionScreen(vm: CollectionViewModel) {
     TopSheet(
         visible = showFilters && ready,
         title = stringResource(R.string.cd_filter),
+        origin = filterOrigin,
         onDismiss = { showFilters = false },
     ) {
         FilterPanel(
@@ -604,10 +618,10 @@ private val DETAIL_PANE_WIDTH = 400.dp
  * both lines and "View collection stats" as the action.
  */
 @Composable
-private fun AppTitle(subtitle: String?, enabled: Boolean, onClick: () -> Unit) {
+private fun AppTitle(subtitle: String?, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val cs = MaterialTheme.colorScheme
     Column(
-        Modifier
+        modifier
             // The text stays on the bar's 16dp keyline; the ripple gets 8dp of room around it.
             .offset(x = (-8).dp)
             .clip(MaterialTheme.shapes.medium)
