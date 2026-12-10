@@ -16,6 +16,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -111,7 +112,7 @@ internal fun TopSheet(
                 Modifier
                     .fillMaxSize()
                     .background(cs.scrim.copy(alpha = SCRIM_ALPHA))
-                    .pointerInput(Unit) { androidx.compose.foundation.gestures.detectTapGestures { dismiss() } }
+                    .pointerInput(Unit) { detectTapGestures { dismiss() } }
                     .semantics {
                         contentDescription = closeLabel
                         onClick(label = closeLabel) { dismiss(); true }
