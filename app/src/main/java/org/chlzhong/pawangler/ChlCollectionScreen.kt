@@ -7,6 +7,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -25,6 +28,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Badge
@@ -32,7 +36,6 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -51,6 +54,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,12 +63,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.style.TextAlign
@@ -124,9 +132,9 @@ fun CollectionScreen(vm: CollectionViewModel) {
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var showShare by rememberSaveable { mutableStateOf(false) }
     var showReset by rememberSaveable { mutableStateOf(false) }
-    var showStats by rememberSaveable { mutableStateOf(false) }
-    var filterMenu by rememberSaveable { mutableStateOf(false) } // the filter menu sheet (opened from the top bar)
-    var facet by rememberSaveable { mutableStateOf<String?>(null) } // the filter category panel that is open
+    var showStats by rememberSaveable { mutableStateOf(false) } // the stats top sheet (opened by tapping the app name)
+    var showFilters by rememberSaveable { mutableStateOf(false) } // the filter top sheet (top bar button or the "Filter" chip)
+    var filterTab by rememberSaveable { mutableIntStateOf(0) } // the filter tab used last: the panel reopens on it
     var settingsPage by rememberSaveable { mutableStateOf<String?>(null) } // null = Settings closed
     // Search: tapping the magnifier turns the top bar into a search field; closing it clears the query.
     var searching by rememberSaveable { mutableStateOf(settings.startInSearch) }
@@ -160,6 +168,21 @@ fun CollectionScreen(vm: CollectionViewModel) {
     val sections = remember(shown, settings.sortMode, settings.fightDescending, gameTabs) {
         buildSections(shown, settings.sortMode, gameTabs, settings.fightDescending)
     }
+    val stats = remember(fishList, done) { computeStats(fishList, done) }
+    val statsReady = ready && fishList.isNotEmpty()
+    val openStats: () -> Unit = {
+        focusManager.clearFocus()
+        showStats = true
+    }
+    val openFilters: () -> Unit = {
+        focusManager.clearFocus()
+        showFilters = true
+    }
+    // Title + subtitle in the top bar: grows with the system font size so neither line is ever clipped (64dp at 100%).
+    val typography = MaterialTheme.typography
+    val titleBarHeight = with(LocalDensity.current) {
+        typography.titleLarge.lineHeight.toDp() + typography.labelMedium.lineHeight.toDp()
+    }.plus(20.dp).coerceAtLeast(TopAppBarDefaults.TopAppBarExpandedHeight)
 
     val undoLabel = stringResource(R.string.action_undo)
 
@@ -237,13 +260,16 @@ fun CollectionScreen(vm: CollectionViewModel) {
         onReset = { if (done.isEmpty()) notify(ctx.getString(R.string.msg_no_progress)) else showReset = true },
     )
 
-    // The outer Box fills the whole window: the filter menu's scrim must cover the top bar and the system bars too,
+    // The outer Box fills the whole window: the top sheets' scrim must cover the top bar and the system bars too,
     // not just the fish grid.
     Box(Modifier.fillMaxSize()) {
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        // While a top sheet is open, the screen behind it is hidden from TalkBack (as a modal sheet's own window would be).
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
+            .then(if (showStats || showFilters) Modifier.clearAndSetSemantics {} else Modifier),
         containerColor = cs.background,
-        snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = 72.dp)) }, // leave room for the stats button
+        snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             if (searching) {
                 TopAppBar(
@@ -262,9 +288,15 @@ fun CollectionScreen(vm: CollectionViewModel) {
             } else {
             TopAppBar(
                 title = {
-                    // Only the app name lives here; collection stats are behind the bottom-right button.
-                    Text(stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    AppTitle(
+                        subtitle = if (statsReady) {
+                            stringResource(R.string.header_progress, stats.qualitiesCaught, stats.qualitiesTotal, stats.speciesComplete, stats.speciesTotal)
+                        } else null,
+                        enabled = statsReady,
+                        onClick = openStats,
+                    )
                 },
+                expandedHeight = titleBarHeight,
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = cs.surface,
                     scrolledContainerColor = cs.surfaceContainer,
@@ -274,7 +306,7 @@ fun CollectionScreen(vm: CollectionViewModel) {
                     IconButton(onClick = { searching = true }, enabled = ready) {
                         Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.cd_search))
                     }
-                    IconButton(onClick = { filterMenu = true }, enabled = ready) {
+                    IconButton(onClick = openFilters, enabled = ready) {
                         BadgedBox(badge = {
                             val n = filters.totalCount()
                             if (n > 0) Badge(containerColor = cs.primary, contentColor = cs.onPrimary) { Text("$n") }
@@ -332,7 +364,7 @@ fun CollectionScreen(vm: CollectionViewModel) {
                         seasonLocked = settings.liveFilter && settings.liveSeasons.isNotEmpty(),
                         padding = padding,
                         actions = actions,
-                        onEditFilters = { filterMenu = true },
+                        onEditFilters = openFilters,
                         onOpen = { selectedId = it.id; pagerIds = pagerOrder(sections) },
                     )
                 }
@@ -353,16 +385,6 @@ fun CollectionScreen(vm: CollectionViewModel) {
         }
     }
 
-    if (ready) {
-        StatsFab(
-            enabled = fishList.isNotEmpty(),
-            onClick = { showStats = true },
-            // On large screens a 400dp detail pane sits on the right; the button keeps clear of it.
-            endInset = if (wide) DETAIL_PANE_WIDTH else 0.dp,
-            modifier = Modifier.fillMaxSize(),
-        )
-    }
-
     // Settings sit on top of the (still composed) list, so the scroll position survives a visit to Settings.
     val sp = settingsPage
     var shownSettingsPage by remember { mutableStateOf(SettingsPage.ROOT) }
@@ -381,6 +403,40 @@ fun CollectionScreen(vm: CollectionViewModel) {
             dataReady = ready,
         )
     }
+
+    // The two top sheets drop down over everything above (top bar and status bar included).
+    TopSheet(
+        visible = showStats && statsReady,
+        title = stringResource(R.string.stats_title),
+        onDismiss = { showStats = false },
+    ) {
+        StatsPanel(
+            fishList = fishList,
+            done = done,
+            onOpenFish = { f -> showStats = false; pagerIds = emptyList(); selectedId = f.id },
+            modifier = Modifier.weight(1f, fill = false),
+        )
+    }
+    TopSheet(
+        visible = showFilters && ready,
+        title = stringResource(R.string.cd_filter),
+        onDismiss = { showFilters = false },
+    ) {
+        FilterPanel(
+            filters = filters,
+            matchCount = shown.size,
+            tab = filterTab.coerceIn(0, FILTER_TAB_COUNT - 1),
+            onTab = { filterTab = it },
+            sortMode = settings.sortMode,
+            fightDescending = settings.fightDescending,
+            onSortMode = vm::setSortMode,
+            onFightDescending = vm::setFightDescending,
+            actions = actions,
+            live = if (settings.liveFilter) live else null,
+            seasonLocked = settings.liveFilter && settings.liveSeasons.isNotEmpty(),
+            onDone = { showFilters = false },
+        )
+    }
     }
 
     // ---- panels and dialogs ----
@@ -397,40 +453,6 @@ fun CollectionScreen(vm: CollectionViewModel) {
             onSetAll = onSetAll,
             onStar = vm::toggleStar,
             onDismiss = { selectedId = null },
-        )
-    }
-    if (filterMenu && ready) {
-        FilterMenuSheet(
-            filters = filters,
-            sortMode = settings.sortMode,
-            onFacet = { key -> facet = key; filterMenu = false },
-            onClearAll = { actions.clear(); filterMenu = false },
-            onDismiss = { filterMenu = false },
-        )
-    }
-    facet?.let { key ->
-        if (ready) {
-            FacetSheet(
-                facet = key,
-                filters = filters,
-                matchCount = shown.size,
-                sortMode = settings.sortMode,
-                fightDescending = settings.fightDescending,
-                onSortMode = vm::setSortMode,
-                onFightDescending = vm::setFightDescending,
-                actions = actions,
-                live = if (settings.liveFilter) live else null,
-                seasonLocked = settings.liveFilter && settings.liveSeasons.isNotEmpty(),
-                onDismiss = { facet = null },
-            )
-        }
-    }
-    if (showStats && ready) {
-        StatsSheet(
-            fishList = fishList,
-            done = done,
-            onOpenFish = { f -> showStats = false; pagerIds = emptyList(); selectedId = f.id },
-            onDismiss = { showStats = false },
         )
     }
     if (showShare && ready) ShareDialog(fishList, done) { showShare = false }
@@ -576,24 +598,51 @@ private fun DetailPane(
 /** Width of the detail pane on large screens. */
 private val DETAIL_PANE_WIDTH = 400.dp
 
-/** The stats button: a plain floating button in the bottom-right corner that opens the collection stats sheet. */
+/**
+ * The top bar's title: the app name with a small expand arrow, and under it a Material 3 subtitle line (labelMedium,
+ * onSurfaceVariant) with the collection progress. The whole block is one button that opens the stats panel; TalkBack reads
+ * both lines and "View collection stats" as the action.
+ */
 @Composable
-private fun StatsFab(
-    enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    endInset: Dp = 0.dp,
-) {
+private fun AppTitle(subtitle: String?, enabled: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    Box(modifier) {
-        FloatingActionButton(
-            onClick = { if (enabled) onClick() },
-            modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 16.dp + endInset, bottom = 16.dp),
-            shape = MaterialTheme.shapes.large,
-            containerColor = cs.primaryContainer,
-            contentColor = cs.onPrimaryContainer,
-        ) {
-            Icon(StatsIcon, contentDescription = stringResource(R.string.cd_view_stats))
+    Column(
+        Modifier
+            // The text stays on the bar's 16dp keyline; the ripple gets 8dp of room around it.
+            .offset(x = (-8).dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(
+                enabled = enabled,
+                onClickLabel = stringResource(R.string.cd_view_stats),
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.app_name),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (enabled) {
+                Icon(
+                    Icons.Filled.KeyboardArrowDown,
+                    contentDescription = null,
+                    tint = cs.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+        if (subtitle != null) {
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.labelMedium.merge(TabularNums),
+                color = cs.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

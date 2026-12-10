@@ -96,15 +96,13 @@
     <string name="section_tab_fish">Fish</string>
     <string name="section_tab_other">Other</string>
     <string name="section_other">Other</string>
-    <string name="facet_conditions">Season · Time · Weather</string>
+    <string name="facet_conditions">Conditions</string>
     <string name="facet_location">Location</string>
-    <string name="facet_gear">Rods &amp; gear</string>
+    <string name="facet_gear">Gear</string>
     <string name="facet_sort">Sort</string>
-    <string name="facet_status">Status</string>
     <string name="facet_clear_all">Clear all</string>
     <string name="cd_filter">Filter</string>
     <string name="cd_remove" formatted="true">Remove %1$s</string>
-    <string name="filter_showing" formatted="true">Showing %1$d</string>
     <string name="filter_hint">Tick the game\'s current season, time and weather to see what you can catch right now.</string>
     <string name="empty_search" formatted="true">No results for “%1$s”</string>
     <string name="empty_filters">No fish match these filters</string>
@@ -120,9 +118,13 @@
     <string name="stats_missing" formatted="true">Missing %1$s</string>
     <string name="stats_by_season">By season</string>
     <string name="stats_by_location">By location</string>
-    <string name="stats_species_caught">Species caught</string>
-    <string name="stats_species_complete">Fully completed</string>
-    <string name="stats_quality_collection">Quality collection</string>
+    <string name="header_progress" formatted="true">%1$d/%2$d qualities · %3$d/%4$d complete</string>
+    <string name="stats_complete_species" formatted="true">%1$d / %2$d species complete</string>
+    <string name="stats_remaining" formatted="true">Qualities to go: %1$d</string>
+    <string name="stats_all_collected">Every quality collected</string>
+    <string name="cd_close_panel">Close</string>
+    <string name="cd_drag_handle">Drag handle</string>
+    <string name="filter_show_results" formatted="true">Show %1$d</string>
     <string name="share_title">Share card</string>
     <string name="cd_share_preview">Share card preview</string>
     <string name="share_subtitle">My fishing collection</string>
@@ -239,5 +241,4 @@
     <string name="dialog_choose_seasons">Choose seasons</string>
     <string name="dialog_choose_seasons_msg">Pick the season(s) the game is in. While the live filter is on, only fish from these seasons are shown, together with the current time of day.</string>
     <string name="live_season_banner">Live filter: season set to %1$s (change it in Settings)</string>
-    <string name="stats_show_numbers">Show exact numbers</string>
 </resources>

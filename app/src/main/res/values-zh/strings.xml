@@ -96,15 +96,13 @@
     <string name="section_tab_fish">鱼类</string>
     <string name="section_tab_other">其他</string>
     <string name="section_other">其他</string>
-    <string name="facet_conditions">季节 · 时间 · 天气</string>
+    <string name="facet_conditions">条件</string>
     <string name="facet_location">地点</string>
-    <string name="facet_gear">鱼竿与配件</string>
+    <string name="facet_gear">装备</string>
     <string name="facet_sort">排序</string>
-    <string name="facet_status">状态</string>
     <string name="facet_clear_all">清除全部</string>
     <string name="cd_filter">筛选</string>
     <string name="cd_remove" formatted="true">移除%1$s</string>
-    <string name="filter_showing" formatted="true">显示 %1$d 种</string>
     <string name="filter_hint">按游戏里当前的季节、时间、天气勾选，就是“现在能钓到什么”。</string>
     <string name="empty_search" formatted="true">没有找到「%1$s」</string>
     <string name="empty_filters">没有符合条件的鱼</string>
@@ -120,9 +118,13 @@
     <string name="stats_missing" formatted="true">缺 %1$s</string>
     <string name="stats_by_season">按季节</string>
     <string name="stats_by_location">按地点</string>
-    <string name="stats_species_caught">已钓到鱼种</string>
-    <string name="stats_species_complete">已集齐鱼种</string>
-    <string name="stats_quality_collection">品质收集</string>
+    <string name="header_progress" formatted="true">%1$d/%2$d 品质 · 集齐 %3$d/%4$d 种</string>
+    <string name="stats_complete_species" formatted="true">集齐 %1$d / %2$d 种</string>
+    <string name="stats_remaining" formatted="true">还差 %1$d 个品质</string>
+    <string name="stats_all_collected">已集齐全部品质</string>
+    <string name="cd_close_panel">关闭</string>
+    <string name="cd_drag_handle">拖动手柄</string>
+    <string name="filter_show_results" formatted="true">查看 %1$d 种</string>
     <string name="share_title">分享卡片</string>
     <string name="cd_share_preview">分享卡片预览</string>
     <string name="share_subtitle">我的钓鱼收集</string>
@@ -239,5 +241,4 @@
     <string name="dialog_choose_seasons">选择季节</string>
     <string name="dialog_choose_seasons_msg">选择游戏当前所处的季节。开启实时筛选后，只显示这些季节的鱼，并同时按当前时段筛选。</string>
     <string name="live_season_banner">实时筛选：季节已设为%1$s（可在设置中修改）</string>
-    <string name="stats_show_numbers">显示具体数字</string>
 </resources>

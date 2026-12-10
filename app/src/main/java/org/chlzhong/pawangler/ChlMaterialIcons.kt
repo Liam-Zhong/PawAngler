@@ -148,26 +148,3 @@ val DescriptionIcon: ImageVector by lazy {
         }
     }
 }
-
-/** Material "bar_chart" icon: the stats button (bottom-right floating button). */
-val StatsIcon: ImageVector by lazy {
-    materialIcon(name = "Filled.BarChart") {
-        materialPath {
-            moveTo(5.0f, 9.2f)
-            horizontalLineToRelative(3.0f)
-            verticalLineTo(19.0f)
-            horizontalLineTo(5.0f)
-            close()
-            moveTo(10.6f, 5.0f)
-            horizontalLineToRelative(2.8f)
-            verticalLineToRelative(14.0f)
-            horizontalLineToRelative(-2.8f)
-            close()
-            moveTo(16.2f, 13.0f)
-            horizontalLineTo(19.0f)
-            verticalLineToRelative(6.0f)
-            horizontalLineToRelative(-2.8f)
-            close()
-        }
-    }
-}

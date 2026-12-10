@@ -79,8 +79,9 @@ fun FishImage(fish: Fish, quality: Int, colored: Boolean, modifier: Modifier = M
 }
 
 /**
- * Collected: a dot filled with the quality's color role; not collected: a hollow ring in the theme's outline color. Both reach
- * 3:1 on the card (filled vs. hollow also tells them apart without color).
+ * Collected: a dot filled with the quality's bright collection color ([QualityColors.fill]); not collected: a hollow ring in the
+ * theme's outline color (3:1 on the card). Filled vs. hollow tells them apart without relying on color, and the card's
+ * description reads out the count.
  */
 @Composable
 fun QualityDots(mask: Int, size: Dp = 8.dp) {
@@ -92,7 +93,7 @@ fun QualityDots(mask: Int, size: Dp = 8.dp) {
             Box(
                 Modifier.size(size).clip(CircleShape)
                     .then(
-                        if (on) Modifier.background(colors[q].color)
+                        if (on) Modifier.background(colors[q].fill)
                         else Modifier.border(1.dp, gray, CircleShape)
                     )
             )

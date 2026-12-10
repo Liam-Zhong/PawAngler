@@ -139,7 +139,7 @@ internal fun FishGrid(
             // Symmetric margins: the side index only appears while scrolling and floats over the right edge.
             contentPadding = PaddingValues(
                 start = 16.dp, end = 16.dp, top = 8.dp,
-                bottom = padding.calculateBottomPadding() + 96.dp, // room for the bottom-right stats button
+                bottom = padding.calculateBottomPadding() + 16.dp,
             ),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -215,7 +215,7 @@ internal fun SearchTopField(query: String, onQuery: (String) -> Unit, focusReque
     }
 }
 
-/** Active conditions: one removable chip each (tap to drop it); the leading "Filter" chip opens the filter menu (the same one as the top bar's filter button) to add more. */
+/** Active conditions: one removable chip each (tap to drop it); the leading "Filter" chip opens the filter panel (the same one as the top bar's filter button) to add more. */
 @Composable
 private fun ActiveFilterChips(filters: Filters, actions: FilterActions, timeLocked: Boolean, seasonLocked: Boolean, onEdit: () -> Unit) {
     val labels = rememberLabels()

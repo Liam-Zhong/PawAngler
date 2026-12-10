@@ -130,6 +130,18 @@ class ChlPaletteTest {
         }
     }
 
+    @Test fun `collection fills are all different and pass 3 to 1 in the dark themes`() {
+        // Light: the bright badge swatches of the reference design (meaning never rests on them alone, see QualityColors).
+        // Dark: the fills double as the only cue against near-black surfaces, so they must reach the non-text minimum.
+        for ((label, pair) in schemes) {
+            assertEquals("$label has duplicate collection fills", QUALITY_COUNT, pair.second.map { it.fill }.toSet().size)
+            if (label == "light") continue
+            for ((q, roles) in pair.second.withIndex()) {
+                for (bg in pair.first.backgrounds()) assertContrast("$label quality $q fill", roles.fill, bg, 3.0)
+            }
+        }
+    }
+
     @Test fun `quality colors are all different`() {
         for ((label, pair) in schemes) {
             val colors = pair.second.map { it.color }

@@ -18,11 +18,12 @@ Every Kotlin file starts with `Chl`; its name says what it holds.
 
 ```
 ChlMainActivity → PawAnglerTheme (ChlTheme, ChlPalette) → CollectionScreen
-CollectionScreen          top bar, search, detail sheet (phone) / pane (tablet), stats button
+CollectionScreen          top bar (title opens stats, progress subtitle), search, detail sheet (phone) / pane (tablet)
 ├── ChlFishGrid           FishGrid: sections, FishCard, active-filter chips, letter index
-├── ChlFilterSheets       filter menu and one sheet per filter category
+├── ChlTopSheet           TopSheet: modal sheet that drops from the top edge (stats, filters)
+├── ChlFilterPanel        filter panel: status, category tabs, "Show N"
 ├── ChlFishDetail         FishDetail: quality tracker, conditions, lore
-├── ChlStatsSheet · ChlShareCard · ChlDataDialogs
+├── ChlStatsPanel · ChlShareCard · ChlDataDialogs
 └── ChlSettingsScreen     settings pages + licenses (overlay)
 CollectionViewModel → ChlFishData (data/*.json) · ChlProgress · ChlSettingsStore · ChlBackup
 Logic (unit tested): ChlFilters · ChlLiveFilter · ChlSorting · ChlStats · ChlProgress · ChlBackup
