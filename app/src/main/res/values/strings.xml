@@ -55,7 +55,6 @@
     <string name="cd_view_stats">View collection stats</string>
     <string name="cd_search">Search</string>
     <string name="cd_exit_search">Exit search</string>
-    <string name="cd_sort">Sort</string>
     <string name="cd_settings">Settings</string>
     <string name="cd_clear_query">Clear search</string>
     <string name="search_hint">Search by name or pinyin</string>
@@ -100,10 +99,10 @@
     <string name="facet_conditions">Season · Time · Weather</string>
     <string name="facet_location">Location</string>
     <string name="facet_gear">Rods &amp; gear</string>
+    <string name="facet_sort">Sort</string>
     <string name="facet_status">Status</string>
     <string name="facet_clear_all">Clear all</string>
     <string name="cd_filter">Filter</string>
-    <string name="cd_filter_close">Close filters</string>
     <string name="cd_remove" formatted="true">Remove %1$s</string>
     <string name="filter_showing" formatted="true">Showing %1$d</string>
     <string name="filter_hint">Tick the game\'s current season, time and weather to see what you can catch right now.</string>
@@ -234,13 +233,11 @@
     <string name="pref_live_filter">Live filter</string>
     <string name="pref_live_filter_sum">Locks the Time filter to the game\'s current phase (a game day is one real hour, split into six 10-minute phases) and starts with Incomplete selected</string>
     <string name="live_banner">Live filter: it\'s %1$s now, changing in %2$d min</string>
-    <string name="list_separator">", "</string>
     <string name="pref_live_season">Season filter</string>
     <string name="pref_live_season_sum">%1$s · applied together with the live filter</string>
     <string name="pref_season_none">Any season</string>
     <string name="dialog_choose_seasons">Choose seasons</string>
     <string name="dialog_choose_seasons_msg">Pick the season(s) the game is in. While the live filter is on, only fish from these seasons are shown, together with the current time of day.</string>
     <string name="live_season_banner">Live filter: season set to %1$s (change it in Settings)</string>
-    <string name="stats_tap_hint">Tap a percentage to see the exact numbers</string>
     <string name="stats_show_numbers">Show exact numbers</string>
 </resources>

@@ -1,32 +1,21 @@
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-._*
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-
-# Hugo
-public/
-resources/_gen/
-.hugo_build.lock
+# Gradle / Android build output
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+*.apk
+*.aab
 
 # IDE
-.vscode/
 .idea/
+.vscode/
+*.iml
 
-# Node
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# macOS
+.DS_Store
+._*
 
-# Logs
-*.log
 # Android signing keys (never commit private signing material)
 *.jks
 *.keystore

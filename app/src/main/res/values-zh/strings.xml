@@ -55,7 +55,6 @@
     <string name="cd_view_stats">查看收集统计</string>
     <string name="cd_search">搜索</string>
     <string name="cd_exit_search">退出搜索</string>
-    <string name="cd_sort">排序</string>
     <string name="cd_settings">设置</string>
     <string name="cd_clear_query">清除搜索词</string>
     <string name="search_hint">搜索名称或拼音</string>
@@ -100,10 +99,10 @@
     <string name="facet_conditions">季节 · 时间 · 天气</string>
     <string name="facet_location">地点</string>
     <string name="facet_gear">鱼竿与配件</string>
+    <string name="facet_sort">排序</string>
     <string name="facet_status">状态</string>
     <string name="facet_clear_all">清除全部</string>
     <string name="cd_filter">筛选</string>
-    <string name="cd_filter_close">收起筛选</string>
     <string name="cd_remove" formatted="true">移除%1$s</string>
     <string name="filter_showing" formatted="true">显示 %1$d 种</string>
     <string name="filter_hint">按游戏里当前的季节、时间、天气勾选，就是“现在能钓到什么”。</string>
@@ -234,13 +233,11 @@
     <string name="pref_live_filter">实时筛选</string>
     <string name="pref_live_filter_sum">把「时间」筛选锁定为游戏当前时段（游戏内一天 = 现实 1 小时，分为 6 个 10 分钟时段），并默认选中「未集齐」</string>
     <string name="live_banner">实时筛选：现在是%1$s，%2$d 分钟后切换</string>
-    <string name="list_separator">、</string>
     <string name="pref_live_season">季节筛选</string>
     <string name="pref_live_season_sum">%1$s · 与实时筛选一起生效</string>
     <string name="pref_season_none">不限季节</string>
     <string name="dialog_choose_seasons">选择季节</string>
     <string name="dialog_choose_seasons_msg">选择游戏当前所处的季节。开启实时筛选后，只显示这些季节的鱼，并同时按当前时段筛选。</string>
     <string name="live_season_banner">实时筛选：季节已设为%1$s（可在设置中修改）</string>
-    <string name="stats_tap_hint">点按百分比查看具体数字</string>
     <string name="stats_show_numbers">显示具体数字</string>
 </resources>

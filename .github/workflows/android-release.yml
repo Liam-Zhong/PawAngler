@@ -60,7 +60,7 @@ jobs:
           chmod 600 "$KEYSTORE_FILE"
           echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
 
-      - name: Build signed release APK
+      - name: Run unit tests and build signed release APK
         shell: bash
         run: |
           set -euo pipefail
@@ -70,9 +70,20 @@ jobs:
           echo "Building PawAngler"
           echo "Version code: $CI_VERSION_CODE"
 
-          gradle --no-daemon --stacktrace assembleRelease \
+          # One Gradle run: the unit tests share the release compilation, and a failing test stops the build
+          # before any APK is packaged or released.
+          gradle --no-daemon --stacktrace testReleaseUnitTest assembleRelease \
             -PrequireReleaseSigning=true \
             -PciVersionCode="$CI_VERSION_CODE"
+
+      - name: Upload unit test report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Give APK a versioned filename
         id: package_apk

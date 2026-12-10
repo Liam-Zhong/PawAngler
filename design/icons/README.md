@@ -43,5 +43,5 @@ viewport so no icon is clipped and all have the same optical size.
 1. Put the new SVG here (keep the original next to it).
 2. In Android Studio: right-click `res/drawable` -> New -> Vector Asset -> *Local file (SVG, PSD)* and choose the file. Name it
    `ic_<category>_<id>`, size 24dp, and keep the fill color black (the UI tints it).
-3. Add the id to `ConditionIcons.kt` and a row to this table (and to `DesignIconsTest`); `ConditionIconsTest` fails if any
-   location / season / time / weather / gear in the data has no icon.
+3. Add the id to `ChlConditionIcons.kt` and a row to this table (and to `ChlConditionIconsTest`), which fails if any
+   location / season / time / weather / gear in the data has no icon or an icon has no source SVG.

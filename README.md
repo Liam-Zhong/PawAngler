@@ -6,27 +6,31 @@ progress, and back it up locally. **Available in English and 简体中文.**
 
 ## Build
 
-```
-./gradlew testDebugUnitTest          # unit tests (search, sorting, filters, stats, backup, string parity, data validation)
-./gradlew assembleDebug
-```
+The app is built, tested and released by GitHub Actions (`.github/workflows/android-release.yml`): every push to `main`
+runs the unit tests and builds a signed release APK (kept as a workflow artifact); pushing a `v*` tag also publishes it as a
+GitHub Release. Signing uses the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
 
-Requires JDK 17, Gradle 8.13, AGP 8.13.2, Kotlin 2.3.0 (see `build.gradle.kts`).
+Toolchain: JDK 17, Gradle 8.13, AGP 8.13.2, Kotlin 2.3.0 (see `build.gradle.kts`).
 
 ## Project layout
 
+Every Kotlin file starts with `Chl`; its name says what it holds.
+
 ```
-MainActivity (AppCompatActivity)  → PawAnglerTheme → CodexApp
-CodexApp
-├── CodexContent / FishCard   list, search, quick-scroll index
-├── FilterFabMenu / FacetSheet filters (icon tiles)
-├── FishSheet / DetailPane    fish card (phone sheet / tablet pane)
-├── StatsSheet · ShareDialog · Reset / Restore dialogs
-└── SettingsHost              Settings pages + licenses (overlay)
-CodexViewModel → Data (fish.json, language-aware) · ProgressStore · SettingsStore · Backup
+ChlMainActivity → PawAnglerTheme (ChlTheme, ChlPalette) → CollectionScreen
+CollectionScreen          top bar, search, detail sheet (phone) / pane (tablet), stats button
+├── ChlFishGrid           FishGrid: sections, FishCard, active-filter chips, letter index
+├── ChlFilterSheets       filter menu and one sheet per filter category
+├── ChlFishDetail         FishDetail: quality tracker, conditions, lore
+├── ChlStatsSheet · ChlShareCard · ChlDataDialogs
+└── ChlSettingsScreen     settings pages + licenses (overlay)
+CollectionViewModel → ChlFishData (data/*.json) · ChlProgress · ChlSettingsStore · ChlBackup
+Logic (unit tested): ChlFilters · ChlLiveFilter · ChlSorting · ChlStats · ChlProgress · ChlBackup
 ```
+
+Each `Chl<Name>Test` tests `Chl<Name>.kt`; `ChlDataFilesTest` checks `data/`, `ChlStringsTest` the translations and
+`ChlOfflineTest` that the app never touches the network.
 
 ## Disclaimer
 
-PawAngler is a fan-made helper for reference and personal collection logs. Data may be incomplete, wrong or out of date;  Fish data, pictures and icons come from the game *Party Animals* (https://store.steampowered.com/app/1260320/Party_Animals/). *Party Animals* and its names, characters, art and other assets belong to their owners.
-
+PawAngler is a fan-made helper for reference and personal collection logs. Data may be incomplete, wrong or out of date. Fish data, pictures and icons come from the game *Party Animals* (https://store.steampowered.com/app/1260320/Party_Animals/). *Party Animals* and its names, characters, art and other assets belong to their owners.
