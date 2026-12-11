@@ -98,6 +98,23 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 
 /** Wide windows (tablets, unfolded foldables) show the details in a side pane instead of a bottom sheet. */
 private const val WIDE_BREAKPOINT_DP = 840
@@ -144,10 +161,15 @@ fun CollectionScreen(vm: CollectionViewModel) {
     var showReset by rememberSaveable { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) } // the stats top sheet (opened by tapping the app name)
     var showFilters by rememberSaveable { mutableStateOf(false) } // the filter top sheet (top bar button or the "Filter" chip)
-    // Where each top sheet comes from and returns to (container transform): the control that opens it.
+    // Stats burst out of the title (and fold back into it); filters unroll from under the top bar like a menu.
+    // The title and the bar move on every scroll frame, so their positions go into plain probes (no recomposition) and
+    // are copied into state only when a sheet opens.
+    val titleProbe = remember { LayoutProbe(SheetAnchor.Unspecified) }
+    val barBottomProbe = remember { LayoutProbe(0f) } // px, root coordinates
     var statsAnchor by remember { mutableStateOf(SheetAnchor.Unspecified) }
-    var filterButtonAnchor by remember { mutableStateOf(SheetAnchor.Unspecified) }
-    var filterAnchor by remember { mutableStateOf(SheetAnchor.Unspecified) } // the top bar button or the "Filter" chip
+    var filterTop by remember { mutableFloatStateOf(0f) } // px: where the filter menu hangs from
+    val statsMotion = remember { SheetMotion(showStats) }
+    val filterMotion = remember { SheetMotion(showFilters) }
     var filterTab by rememberSaveable { mutableIntStateOf(0) } // the filter tab used last: the panel reopens on it
     var settingsPage by rememberSaveable { mutableStateOf<String?>(null) } // null = Settings closed
     // Search: tapping the magnifier turns the top bar into a search field; closing it clears the query.
@@ -186,11 +208,13 @@ fun CollectionScreen(vm: CollectionViewModel) {
     val statsReady = ready && fishList.isNotEmpty()
     val openStats: () -> Unit = {
         focusManager.clearFocus()
+        showFilters = false
+        statsAnchor = titleProbe.value
         showStats = true
     }
-    val openFilters: (SheetAnchor) -> Unit = { from ->
+    val openFilters: () -> Unit = {
         focusManager.clearFocus()
-        filterAnchor = from
+        filterTop = barBottomProbe.value
         showFilters = true
     }
     // Title + subtitle in the top bar: grows with the system font size so neither line is ever clipped (64dp at 100%).
@@ -275,14 +299,15 @@ fun CollectionScreen(vm: CollectionViewModel) {
         onReset = { if (done.isEmpty()) notify(ctx.getString(R.string.msg_no_progress)) else showReset = true },
     )
 
-    // The outer Box fills the whole window: the top sheets' scrim must cover the top bar and the system bars too,
-    // not just the fish grid.
+    // The outer Box fills the whole window: the stats sheet's scrim must cover the top bar and the system bars too.
     Box(Modifier.fillMaxSize()) {
     Scaffold(
-        // While a top sheet is open, the screen behind it is hidden from TalkBack (as a modal sheet's own window would be).
+        // While the stats sheet is open, the whole screen behind it is blurred and hidden from TalkBack (as a modal
+        // sheet's own window would be). The filter menu only covers the content, so the top bar stays usable.
         modifier = Modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .then(if (showStats || showFilters) Modifier.clearAndSetSemantics {} else Modifier),
+            .sheetBackdrop(statsMotion)
+            .then(if (showStats) Modifier.clearAndSetSemantics {} else Modifier),
         containerColor = cs.background,
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
@@ -299,9 +324,11 @@ fun CollectionScreen(vm: CollectionViewModel) {
                         scrolledContainerColor = cs.surfaceContainer,
                     ),
                     scrollBehavior = scrollBehavior,
+                    modifier = Modifier.onGloballyPositioned { barBottomProbe.value = it.boundsInRoot().bottom },
                 )
             } else {
             TopAppBar(
+                modifier = Modifier.onGloballyPositioned { barBottomProbe.value = it.boundsInRoot().bottom },
                 title = {
                     AppTitle(
                         subtitle = if (statsReady) {
@@ -309,7 +336,8 @@ fun CollectionScreen(vm: CollectionViewModel) {
                         } else null,
                         enabled = statsReady,
                         onClick = openStats,
-                        onAnchor = { statsAnchor = it },
+                        open = { statsMotion.fraction },
+                        onAnchor = { titleProbe.value = it },
                     )
                 },
                 expandedHeight = titleBarHeight,
@@ -319,22 +347,25 @@ fun CollectionScreen(vm: CollectionViewModel) {
                 ),
                 scrollBehavior = scrollBehavior,
                 actions = {
-                    IconButton(onClick = { searching = true }, enabled = ready) {
+                    IconButton(onClick = { showFilters = false; searching = true }, enabled = ready) {
                         Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.cd_search))
                     }
+                    // A classic menu button: ≡ opens the filter menu below the bar and morphs into ✕, which closes it.
                     IconButton(
-                        modifier = Modifier.onGloballyPositioned { filterButtonAnchor = SheetAnchor.iconButton(it.boundsInRoot()) },
-                        onClick = { openFilters(filterButtonAnchor) },
+                        onClick = { if (showFilters) showFilters = false else openFilters() },
                         enabled = ready,
                     ) {
                         BadgedBox(badge = {
                             val n = filters.totalCount()
-                            if (n > 0) Badge(containerColor = cs.primary, contentColor = cs.onPrimary) { Text("$n") }
+                            if (n > 0 && !showFilters) Badge(containerColor = cs.primary, contentColor = cs.onPrimary) { Text("$n") }
                         }) {
-                            Icon(FilterListIcon, contentDescription = stringResource(R.string.cd_filter))
+                            MenuCloseIcon(
+                                progress = { filterMotion.fraction },
+                                contentDescription = stringResource(if (showFilters) R.string.cd_close_panel else R.string.cd_filter),
+                            )
                         }
                     }
-                    IconButton(onClick = { settingsPage = SettingsPage.ROOT }) {
+                    IconButton(onClick = { showFilters = false; settingsPage = SettingsPage.ROOT }) {
                         Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.cd_settings))
                     }
                 },
@@ -365,7 +396,13 @@ fun CollectionScreen(vm: CollectionViewModel) {
                 Button(onClick = { vm.reload() }) { Text(stringResource(R.string.action_retry)) }
             }
 
-            is LoadState.Ready -> Row(Modifier.fillMaxSize()) {
+            is LoadState.Ready -> Row(
+                Modifier
+                    .fillMaxSize()
+                    // Behind the filter menu: blurred with it, and hidden from TalkBack while it is open.
+                    .sheetBackdrop(filterMotion)
+                    .then(if (showFilters) Modifier.clearAndSetSemantics {} else Modifier),
+            ) {
                 Box(Modifier.weight(1f)) {
                     FishGrid(
                         sections = sections,
@@ -428,11 +465,12 @@ fun CollectionScreen(vm: CollectionViewModel) {
         )
     }
 
-    // The two modal panels grow out of the exact control that opened them (container transform), over the top bar and
-    // status bar, and fold back into that same control when closed.
+    // Stats: bursts out of the title over the top bar and status bar, and folds back into it.
+    // Filters: a menu that unrolls from under the top bar (the ≡ / ✕ button stays usable) and rolls back up.
     TopSheet(
         visible = showStats && statsReady,
         title = stringResource(R.string.stats_title),
+        motion = statsMotion,
         anchor = statsAnchor,
         onDismiss = { showStats = false },
     ) {
@@ -446,7 +484,8 @@ fun CollectionScreen(vm: CollectionViewModel) {
     TopSheet(
         visible = showFilters && ready,
         title = stringResource(R.string.cd_filter),
-        anchor = filterAnchor,
+        motion = filterMotion,
+        top = with(LocalDensity.current) { filterTop.toDp() },
         onDismiss = { showFilters = false },
     ) {
         FilterPanel(
@@ -625,6 +664,9 @@ private fun DetailPane(
 /** Corner of the app title's ripple; the M3 medium shape (12dp), also the start shape of the stats panel's transform. */
 private val APP_TITLE_CORNER = 12.dp
 
+/** How far the pressed title sinks (scale 1 → 0.96). */
+private const val TITLE_PRESS_SINK = 0.04f
+
 /** Width of the detail pane on large screens. */
 private val DETAIL_PANE_WIDTH = 400.dp
 
@@ -638,18 +680,39 @@ private fun AppTitle(
     subtitle: String?,
     enabled: Boolean,
     onClick: () -> Unit,
+    open: () -> Float,
     onAnchor: (SheetAnchor) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val cs = MaterialTheme.colorScheme
+    val lit = cs.secondaryContainer
+    // Press feedback for the whole title rectangle: it lights up and sinks slightly under the finger; the stats panel
+    // then bursts out of that lit rectangle, starting in the same colour.
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val press by animateFloatAsState(
+        targetValue = if (pressed) 1f else 0f,
+        animationSpec = spring(stiffness = Spring.StiffnessHigh),
+        label = "titlePress",
+    )
     Column(
         modifier
             // The text stays on the bar's 16dp keyline; the ripple gets 8dp of room around it.
             .offset(x = (-8).dp)
-            // Measured after the offset, so the stats panel grows from exactly the ripple's rounded rectangle.
-            .onGloballyPositioned { onAnchor(SheetAnchor(it.boundsInRoot(), APP_TITLE_CORNER)) }
+            // Measured after the offset and before the press scale: the exact rectangle the panel grows from.
+            .onGloballyPositioned { onAnchor(SheetAnchor(it.boundsInRoot(), APP_TITLE_CORNER, lit)) }
+            .graphicsLayer {
+                val scale = 1f - TITLE_PRESS_SINK * press
+                scaleX = scale
+                scaleY = scale
+            }
+            .drawBehind {
+                if (press > 0f) drawRoundRect(lit.copy(alpha = lit.alpha * press), cornerRadius = CornerRadius(APP_TITLE_CORNER.toPx()))
+            }
             .clip(RoundedCornerShape(APP_TITLE_CORNER))
             .clickable(
+                interactionSource = interaction,
+                indication = ripple(),
                 enabled = enabled,
                 onClickLabel = stringResource(R.string.cd_view_stats),
                 role = Role.Button,
@@ -669,7 +732,8 @@ private fun AppTitle(
                     Icons.Filled.KeyboardArrowDown,
                     contentDescription = null,
                     tint = cs.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp),
+                    // Points up while the panel is open, turning with it.
+                    modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = 180f * open() },
                 )
             }
         }
@@ -682,5 +746,32 @@ private fun AppTitle(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+/**
+ * The filter menu button: a classic ≡ that morphs into ✕ as the menu opens, drawn from [progress] (0..1) in the draw
+ * phase only. Top and bottom bars swing ±45° onto the centre, the middle one fades.
+ */
+@Composable
+private fun MenuCloseIcon(progress: () -> Float, contentDescription: String, modifier: Modifier = Modifier) {
+    val color = LocalContentColor.current
+    Canvas(
+        modifier
+            .size(24.dp)
+            .semantics { this.contentDescription = contentDescription; role = Role.Image },
+    ) {
+        val t = progress()
+        val unit = size.minDimension / 24f
+        val half = 8f * unit // bars are 16dp wide (x 4..20)
+        val gap = 5f * unit // at rest at y = 7, 12, 17
+        val stroke = 2f * unit
+        val c = center
+        fun bar(dy: Float, degrees: Float, alpha: Float = 1f) = rotate(degrees, pivot = c) {
+            drawLine(color.copy(alpha = color.alpha * alpha), Offset(c.x - half, c.y + dy), Offset(c.x + half, c.y + dy), stroke, StrokeCap.Round)
+        }
+        bar(-gap * (1f - t), 45f * t)
+        if (t < 1f) bar(0f, 0f, 1f - t)
+        bar(gap * (1f - t), -45f * t)
     }
 }

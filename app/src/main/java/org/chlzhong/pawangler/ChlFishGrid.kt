@@ -57,8 +57,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -114,7 +112,7 @@ internal fun FishGrid(
     seasonLocked: Boolean,
     padding: PaddingValues,
     actions: FilterActions,
-    onEditFilters: (SheetAnchor) -> Unit,
+    onEditFilters: () -> Unit,
     onOpen: (Fish) -> Unit,
 ) {
     val keys = remember(sections) { sections.map { it.key } }
@@ -219,10 +217,9 @@ internal fun SearchTopField(query: String, onQuery: (String) -> Unit, focusReque
 
 /** Active conditions: one removable chip each (tap to drop it); the leading "Filter" chip opens the filter panel (the same one as the top bar's filter button) to add more. */
 @Composable
-private fun ActiveFilterChips(filters: Filters, actions: FilterActions, timeLocked: Boolean, seasonLocked: Boolean, onEdit: (SheetAnchor) -> Unit) {
+private fun ActiveFilterChips(filters: Filters, actions: FilterActions, timeLocked: Boolean, seasonLocked: Boolean, onEdit: () -> Unit) {
     val labels = rememberLabels()
     val cs = MaterialTheme.colorScheme
-    var editChipAnchor by remember { mutableStateOf(SheetAnchor.Unspecified) }
     class ChipSpec(val label: String, @DrawableRes val icon: Int?, val locked: Boolean, val remove: () -> Unit)
     // Order of the groups, left to right: gear, rod, location, weather, time, season, status.
     val chips = buildList<ChipSpec> {
@@ -242,9 +239,7 @@ private fun ActiveFilterChips(filters: Filters, actions: FilterActions, timeLock
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AssistChip(
-            // The filter panel grows out of this chip and folds back into it.
-            modifier = Modifier.onGloballyPositioned { editChipAnchor = SheetAnchor.chip(it.boundsInRoot()) },
-            onClick = { onEdit(editChipAnchor) },
+            onClick = onEdit,
             label = { Text(stringResource(R.string.cd_filter)) },
             leadingIcon = { Icon(FilterListIcon, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) },
         )

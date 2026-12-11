@@ -1,17 +1,16 @@
 package org.chlzhong.pawangler
 
+import android.os.Build
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,79 +23,92 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.unit.Velocity
-import androidx.compose.ui.unit.dp
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.updateTransition
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.lerp
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.unit.dp
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 
 // ---------------------------------------------------------------------------------------------
-// Top sheet: a modal panel that opens with a Material container transform. The sheet's container
-// grows out of the control that opened it (its bounds and corner shape) and, when dismissed by any
-// route (scrim, handle, drag, Back), shrinks back into that same control.
-// Content scrolling is kept separate from dismissal: only the bottom handle drags the sheet away.
+// Top sheet motion, the whole algorithm:
+//   one spring-driven progress p (0 = folded, 1 = open); the container is a rounded rectangle
+//   interpolated from a start rect to the sheet's own bounds, and everything else (scrim, backdrop
+//   blur, shadow, colour, content fade) is a plain function of p, evaluated in the draw phase only.
+// Two start rects:
+//   - with an anchor (stats): the tapped control's rectangle, so the panel bursts out of the spot that
+//     lit up under the finger and folds back into it;
+//   - without one (filter menu): a zero-height strip at the sheet's top edge, so the panel unrolls from
+//     under the top bar like a menu and rolls back up.
+// A spring (not a fixed-length tween) keeps re-targeting smooth: tap again mid-way and it turns round
+// with its current velocity. Content scrolling is kept separate from dismissal: only the handle drags.
 // ---------------------------------------------------------------------------------------------
 
-private val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-/** M3 standard easing: the collapsing container slows down as it lands on its control. */
-private val StandardEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
-private const val ENTER_MS = 400
-private const val EXIT_MS = 300
+/** M3 default spatial spring: fast, with a barely visible settle. */
+private val OpenSpring = spring<Float>(dampingRatio = 0.9f, stiffness = 700f)
+/** Critically damped on the way back, so the container lands on its source without overshooting past it. */
+private val CloseSpring = spring<Float>(dampingRatio = 1f, stiffness = 1000f)
+
 private const val SCRIM_ALPHA = 0.32f
 private const val MAX_HEIGHT_FRACTION = 0.9f
 private val SHEET_MAX_WIDTH = 640.dp
 private val SHEET_BOTTOM_CORNER = 28.dp
+private val SHEET_SHADOW = 6.dp
+private val BACKDROP_BLUR = 12.dp
 
-/** The container fades in over the first part of the morph, so it seems to light up from the control itself. */
-private const val CONTAINER_FADE_END = 0.2f
+/** The container fades in over the first part of the motion, so it seems to light up out of its source. */
+private const val CONTAINER_FADE_END = 0.15f
 /** The panel's content appears only once the container is large enough to hold it (fade-through). */
-private const val CONTENT_FADE_START = 0.35f
+private const val CONTENT_FADE_START = 0.4f
 
 /** A deliberate handle drag must move this far before a fast flick can dismiss the sheet. */
 private val MIN_FLING_DRAG = 56.dp
@@ -105,106 +117,99 @@ private const val DISMISS_FRACTION = 0.34f
 private val FLING_VELOCITY = 1000.dp
 
 /**
- * Where a top sheet comes from and returns to: the opening control's [bounds] in root coordinates (as reported by
- * `boundsInRoot()`), the [corner] radius of its visible shape, and optionally its [visualSize] when the visible
- * shape is smaller than the measured touch target (an IconButton's 40dp state layer inside 48dp, a 32dp chip inside
- * 48dp). An unspecified dimension uses the measured one.
+ * The progress of one top sheet, hoisted so the screen behind can blur with it.
+ * Read [fraction] only inside draw / graphicsLayer blocks: it changes every frame.
+ */
+@Stable
+internal class SheetMotion(open: Boolean) {
+    val progress = Animatable(if (open) 1f else 0f)
+    val fraction: Float get() = progress.value.coerceIn(0f, 1f)
+}
+
+/**
+ * Where a bursting sheet comes from and returns to: the control's [bounds] in root coordinates, the [corner] of its
+ * rectangle and the [color] it shows while pressed (the container starts in that colour, so the lit spot becomes the panel).
  */
 @Immutable
-internal data class SheetAnchor(
-    val bounds: Rect,
-    val corner: Dp,
-    val visualSize: DpSize = DpSize.Unspecified,
-) {
+internal data class SheetAnchor(val bounds: Rect, val corner: Dp, val color: Color) {
     companion object {
-        /** Not measured yet (e.g. right after a configuration change): the sheet then grows from its own top centre. */
-        val Unspecified = SheetAnchor(Rect.Zero, 0.dp)
-
-        /** Material 3 IconButton: a 40dp circular state layer centred in the 48dp minimum touch target. */
-        fun iconButton(bounds: Rect) = SheetAnchor(bounds, 20.dp, DpSize(40.dp, 40.dp))
-
-        /** Material 3 chips: 32dp tall with the small (8dp) shape, centred in the 48dp minimum touch target. */
-        fun chip(bounds: Rect) = SheetAnchor(bounds, 8.dp, DpSize(Dp.Unspecified, 32.dp))
+        val Unspecified = SheetAnchor(Rect.Zero, 0.dp, Color.Unspecified)
     }
 }
 
 /**
- * A modal panel placed last inside a full-window Box. [anchor] is the control that opened it, in that Box's
- * coordinate space (the window root), so the panel grows from and collapses back into that control.
+ * The latest layout position of a control, written on every layout pass without triggering recomposition (a scrolling
+ * top bar moves every frame). Copy it into state when a sheet opens.
+ */
+internal class LayoutProbe<T>(var value: T)
+
+/** Blurs (Android 12+) the content behind an open sheet, in step with it. Below Android 12 the scrim alone dims it. */
+internal fun Modifier.sheetBackdrop(motion: SheetMotion): Modifier = graphicsLayer {
+    val r = BACKDROP_BLUR.toPx() * motion.fraction
+    renderEffect = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && r >= 0.5f) BlurEffect(r, r, TileMode.Clamp) else null
+}
+
+/**
+ * A modal panel placed last inside a full-window Box. With an [anchor] it bursts out of that control and covers the top
+ * bar; without one it unrolls downward from [top] (the top bar's bottom edge), leaving the bar above it usable.
  */
 @Composable
 internal fun TopSheet(
     visible: Boolean,
     title: String,
-    anchor: SheetAnchor,
+    motion: SheetMotion,
     onDismiss: () -> Unit,
+    anchor: SheetAnchor? = null,
+    top: Dp = 0.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val cs = MaterialTheme.colorScheme
     val dismiss by rememberUpdatedState(onDismiss)
-    // One progress value drives the whole container transform: 0 = folded into the control, 1 = fully open.
-    // Reversing midway (e.g. tapping the scrim while it is still opening) continues smoothly from where it is.
-    val transition = updateTransition(visible, label = "topSheet")
-    val progress = transition.animateFloat(
-        transitionSpec = {
-            if (targetState) tween(ENTER_MS, easing = EmphasizedDecelerate) else tween(EXIT_MS, easing = StandardEasing)
-        },
-        label = "topSheetMorph",
-    ) { open -> if (open) 1f else 0f }
+    LaunchedEffect(visible) {
+        motion.progress.animateTo(if (visible) 1f else 0f, if (visible) OpenSpring else CloseSpring)
+    }
+    val showing by remember(motion) { derivedStateOf { motion.progress.value > 0f } }
+    if (!visible && !showing) return
 
-    if (transition.currentState || transition.targetState) {
-        Box(Modifier.fillMaxSize()) {
-            val closeLabel = stringResource(R.string.cd_close_panel)
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .graphicsLayer { alpha = progress.value }
-                    .background(cs.scrim.copy(alpha = SCRIM_ALPHA))
-                    .pointerInput(Unit) { detectTapGestures { dismiss() } }
-                    .semantics {
-                        contentDescription = closeLabel
-                        onClick(label = closeLabel) { dismiss(); true }
-                    },
-            )
-            TopSheetSurface(
-                enabled = visible,
-                title = title,
-                anchor = anchor,
-                progress = { progress.value },
-                onDismiss = { dismiss() },
-                content = content,
-            )
-        }
+    Box(Modifier.fillMaxSize().padding(top = top)) {
+        val closeLabel = stringResource(R.string.cd_close_panel)
+        Box(
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer { alpha = motion.fraction }
+                .background(cs.scrim.copy(alpha = SCRIM_ALPHA))
+                .pointerInput(Unit) { detectTapGestures { dismiss() } }
+                .semantics {
+                    contentDescription = closeLabel
+                    onClick(label = closeLabel) { dismiss(); true }
+                },
+        )
+        TopSheetSurface(
+            enabled = visible,
+            title = title,
+            motion = motion,
+            anchor = anchor?.takeUnless { it.bounds.isEmpty },
+            insetTop = top == 0.dp,
+            onDismiss = { dismiss() },
+            content = content,
+        )
     }
 }
 
-private fun centeredRect(center: Offset, width: Float, height: Float) =
-    Rect(center.x - width / 2f, center.y - height / 2f, center.x + width / 2f, center.y + height / 2f)
-
-/**
- * The container outline during the transform: a rounded rectangle interpolated from the anchor's visible shape
- * ([from], in the sheet's local coordinates) to the sheet itself (square top, [toBottomCorner] at the bottom).
- */
-private class ContainerMorphShape(
-    private val from: Rect,
-    private val fromCorner: Float,
-    private val toBottomCorner: Float,
+/** The container outline: a rounded rectangle from [start] (sheet-local) to the full sheet; square top, round bottom. */
+private class MorphShape(
+    private val start: Rect,
+    private val startCorner: Float,
+    private val endCorner: Float,
     private val fraction: Float,
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val r = lerp(from, Rect(Offset.Zero, size), fraction)
-        val maxCorner = minOf(r.width, r.height) / 2f
-        val top = (fromCorner * (1f - fraction)).coerceIn(0f, maxCorner)
-        val bottom = (fromCorner + (toBottomCorner - fromCorner) * fraction).coerceIn(0f, maxCorner)
-        return Outline.Rounded(
-            RoundRect(
-                rect = r,
-                topLeft = CornerRadius(top),
-                topRight = CornerRadius(top),
-                bottomRight = CornerRadius(bottom),
-                bottomLeft = CornerRadius(bottom),
-            ),
-        )
+        val t = fraction.coerceIn(0f, 1f)
+        val r = lerp(start, Rect(Offset.Zero, size), t)
+        val max = minOf(r.width, r.height) / 2f
+        val topCorner = CornerRadius((startCorner * (1f - t)).coerceIn(0f, max))
+        val bottomCorner = CornerRadius((startCorner + (endCorner - startCorner) * t).coerceIn(0f, max))
+        return Outline.Rounded(RoundRect(r, topCorner, topCorner, bottomCorner, bottomCorner))
     }
 }
 
@@ -212,8 +217,9 @@ private class ContainerMorphShape(
 private fun TopSheetSurface(
     enabled: Boolean,
     title: String,
-    anchor: SheetAnchor,
-    progress: () -> Float,
+    motion: SheetMotion,
+    anchor: SheetAnchor?,
+    insetTop: Boolean,
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -224,42 +230,25 @@ private fun TopSheetSurface(
 
     // The sheet follows an intentional handle drag. Content itself is never interpreted as a close gesture.
     var dragOffset by remember { mutableFloatStateOf(0f) }
-    var sheetHeight by remember { mutableIntStateOf(0) }
-    var sheetWidth by remember { mutableIntStateOf(0) }
-    // The host row's position in root coordinates. It carries no graphics layer, so (unlike the sheet itself) its
-    // reported position never includes the drag / Back transforms; the sheet's own top-left is derived from it.
+    var sheetSize by remember { mutableStateOf(IntSize.Zero) }
+    // The host's position in root coordinates. The host has no graphics layer, so (unlike the sheet) its position never
+    // includes the drag / Back transforms; the sheet is top-centred in it.
     var hostTopLeft by remember { mutableStateOf(Offset.Zero) }
-    var hostWidth by remember { mutableIntStateOf(0) }
+    var hostWidth by remember { mutableFloatStateOf(0f) }
     val backProgress = remember { Animatable(0f) }
     val flingVelocity = with(density) { FLING_VELOCITY.toPx() }
     val minFlingDrag = with(density) { MIN_FLING_DRAG.toPx() }
     val minDismissDrag = with(density) { MIN_DISMISS_DRAG.toPx() }
     val backShift = with(density) { 24.dp.toPx() }
-    val bottomCorner = with(density) { SHEET_BOTTOM_CORNER.toPx() }
-    // The anchor's visible shape in px, still in root coordinates; converted to the sheet's own space per frame.
-    val anchorRect = with(density) {
-        val b = anchor.bounds
-        if (b.isEmpty) {
-            null
-        } else {
-            val w = if (anchor.visualSize.isSpecified && anchor.visualSize.width.isSpecified) {
-                minOf(anchor.visualSize.width.toPx(), b.width)
-            } else b.width
-            val h = if (anchor.visualSize.isSpecified && anchor.visualSize.height.isSpecified) {
-                minOf(anchor.visualSize.height.toPx(), b.height)
-            } else b.height
-            centeredRect(b.center, w, h)
-        }
-    }
-    val anchorCorner = with(density) { anchor.corner.toPx() }
-    val fallbackSize = with(density) { 48.dp.toPx() }
+    val endCorner = with(density) { SHEET_BOTTOM_CORNER.toPx() }
+    val startCorner = with(density) { anchor?.corner?.toPx() ?: 0f }
+    val endColor = cs.surfaceContainerLow
+    val startColor = anchor?.color?.takeIf { it.isSpecified } ?: endColor
 
     val settle: suspend (Float) -> Unit = { velocity ->
         val distance = -dragOffset
-        val threshold = maxOf(minDismissDrag, sheetHeight * DISMISS_FRACTION)
-        val pushedFar = distance >= threshold
-        val intentionalFling = distance >= minFlingDrag && velocity < -flingVelocity
-        if (pushedFar || intentionalFling) {
+        val threshold = maxOf(minDismissDrag, sheetSize.height * DISMISS_FRACTION)
+        if (distance >= threshold || (distance >= minFlingDrag && velocity < -flingVelocity)) {
             dismiss()
         } else if (dragOffset != 0f) {
             animate(dragOffset, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { value, _ ->
@@ -268,7 +257,7 @@ private fun TopSheetSurface(
         }
     }
     val dragState = rememberDraggableState { delta ->
-        dragOffset = (dragOffset + delta).coerceIn(-sheetHeight.toFloat(), 0f)
+        dragOffset = (dragOffset + delta).coerceIn(-sheetSize.height.toFloat(), 0f)
     }
 
     PredictiveBackHandler(enabled = enabled) { backEvents ->
@@ -287,7 +276,7 @@ private fun TopSheetSurface(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .onGloballyPositioned {
                 hostTopLeft = it.positionInRoot()
-                hostWidth = it.size.width
+                hostWidth = it.size.width.toFloat()
             },
         contentAlignment = Alignment.TopCenter,
     ) {
@@ -296,42 +285,36 @@ private fun TopSheetSurface(
                 .widthIn(max = SHEET_MAX_WIDTH)
                 .fillMaxWidth()
                 .heightIn(max = maxHeight * MAX_HEIGHT_FRACTION)
-                .onSizeChanged {
-                    sheetHeight = it.height
-                    sheetWidth = it.width
-                }
+                .onSizeChanged { sheetSize = it }
                 .graphicsLayer {
-                    val t = progress()
+                    val p = motion.progress.value
+                    val f = p.coerceIn(0f, 1f)
                     val back = backProgress.value
-                    // Handle-drag and predictive-Back offsets fade out as the sheet folds up, so the container
-                    // lands exactly on the control instead of wherever the gesture left it.
-                    translationY = (dragOffset - back * backShift) * t
-                    val scale = 1f - 0.05f * back * t
-                    scaleX = scale
-                    scaleY = scale
+                    // Drag / predictive-Back offsets shrink with p, so the container always lands exactly on its source.
+                    translationY = (dragOffset - back * backShift) * f
+                    val s = 1f - 0.05f * back * f
+                    scaleX = s
+                    scaleY = s
                     transformOrigin = TransformOrigin(0.5f, 0f)
-                    alpha = (t / CONTAINER_FADE_END).coerceIn(0f, 1f)
-                    // The sheet is top-centred in its host (contentAlignment = TopCenter).
-                    val sheetTopLeft = Offset(hostTopLeft.x + (hostWidth - sheetWidth) / 2f, hostTopLeft.y)
-                    val from = anchorRect?.translate(-sheetTopLeft)
-                        ?: centeredRect(Offset(size.width / 2f, fallbackSize / 2f), fallbackSize, fallbackSize)
-                    shape = ContainerMorphShape(
-                        from = from,
-                        fromCorner = if (anchorRect != null) anchorCorner else fallbackSize / 2f,
-                        toBottomCorner = bottomCorner,
-                        fraction = t,
-                    )
+                    alpha = (p / CONTAINER_FADE_END).coerceIn(0f, 1f)
+                    shadowElevation = SHEET_SHADOW.toPx() * f
+                    val start = anchor?.bounds
+                        ?.translate(-(hostTopLeft.x + (hostWidth - sheetSize.width) / 2f), -hostTopLeft.y)
+                        ?: Rect(0f, 0f, size.width, 0f)
+                    shape = MorphShape(start, startCorner, endCorner, p)
                     clip = true
                 }
+                // The container colour, drawn inside the clip: the anchor's pressed colour turning into the sheet's.
+                .drawBehind { drawRect(lerp(startColor, endColor, motion.fraction)) }
                 .semantics { paneTitle = title },
-            shape = RoundedCornerShape(bottomStart = SHEET_BOTTOM_CORNER, bottomEnd = SHEET_BOTTOM_CORNER),
-            color = cs.surfaceContainerLow,
+            color = Color.Transparent,
+            contentColor = cs.onSurface,
         ) {
             Column(
                 Modifier
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+                    .then(if (insetTop) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)) else Modifier)
                     .graphicsLayer {
-                        alpha = ((progress() - CONTENT_FADE_START) / (1f - CONTENT_FADE_START)).coerceIn(0f, 1f)
+                        alpha = ((motion.progress.value - CONTENT_FADE_START) / (1f - CONTENT_FADE_START)).coerceIn(0f, 1f)
                     }
                     .animateContentSize(spring(stiffness = Spring.StiffnessMediumLow)),
             ) {
