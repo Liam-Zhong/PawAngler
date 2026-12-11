@@ -7,6 +7,11 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +27,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -63,9 +69,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -81,6 +87,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -137,9 +144,10 @@ fun CollectionScreen(vm: CollectionViewModel) {
     var showReset by rememberSaveable { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) } // the stats top sheet (opened by tapping the app name)
     var showFilters by rememberSaveable { mutableStateOf(false) } // the filter top sheet (top bar button or the "Filter" chip)
-    var statsOrigin by remember { mutableStateOf(Offset.Zero) }
-    var filterButtonOrigin by remember { mutableStateOf(Offset.Zero) }
-    var filterOrigin by remember { mutableStateOf(Offset.Zero) }
+    // Where each top sheet comes from and returns to (container transform): the control that opens it.
+    var statsAnchor by remember { mutableStateOf(SheetAnchor.Unspecified) }
+    var filterButtonAnchor by remember { mutableStateOf(SheetAnchor.Unspecified) }
+    var filterAnchor by remember { mutableStateOf(SheetAnchor.Unspecified) } // the top bar button or the "Filter" chip
     var filterTab by rememberSaveable { mutableIntStateOf(0) } // the filter tab used last: the panel reopens on it
     var settingsPage by rememberSaveable { mutableStateOf<String?>(null) } // null = Settings closed
     // Search: tapping the magnifier turns the top bar into a search field; closing it clears the query.
@@ -180,9 +188,9 @@ fun CollectionScreen(vm: CollectionViewModel) {
         focusManager.clearFocus()
         showStats = true
     }
-    val openFilters: (Offset) -> Unit = { origin ->
+    val openFilters: (SheetAnchor) -> Unit = { from ->
         focusManager.clearFocus()
-        filterOrigin = origin
+        filterAnchor = from
         showFilters = true
     }
     // Title + subtitle in the top bar: grows with the system font size so neither line is ever clipped (64dp at 100%).
@@ -301,7 +309,7 @@ fun CollectionScreen(vm: CollectionViewModel) {
                         } else null,
                         enabled = statsReady,
                         onClick = openStats,
-                        modifier = Modifier.onGloballyPositioned { statsOrigin = it.boundsInRoot().center },
+                        onAnchor = { statsAnchor = it },
                     )
                 },
                 expandedHeight = titleBarHeight,
@@ -315,8 +323,8 @@ fun CollectionScreen(vm: CollectionViewModel) {
                         Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.cd_search))
                     }
                     IconButton(
-                        modifier = Modifier.onGloballyPositioned { filterButtonOrigin = it.boundsInRoot().center },
-                        onClick = { openFilters(filterButtonOrigin) },
+                        modifier = Modifier.onGloballyPositioned { filterButtonAnchor = SheetAnchor.iconButton(it.boundsInRoot()) },
+                        onClick = { openFilters(filterButtonAnchor) },
                         enabled = ready,
                     ) {
                         BadgedBox(badge = {
@@ -399,12 +407,16 @@ fun CollectionScreen(vm: CollectionViewModel) {
 
     // Settings sit on top of the (still composed) list, so the scroll position survives a visit to Settings.
     val sp = settingsPage
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     var shownSettingsPage by remember { mutableStateOf(SettingsPage.ROOT) }
     if (sp != null && sp != shownSettingsPage) shownSettingsPage = sp
     AnimatedVisibility(
         visible = sp != null,
-        enter = fadeIn() + slideInHorizontally(initialOffsetX = { it / 8 }),
-        exit = fadeOut(),
+        // Settings come in from the end edge and go back out the same way (mirrored for right-to-left layouts).
+        enter = fadeIn(tween(SETTINGS_ENTER_MS, easing = LinearOutSlowInEasing)) +
+            slideInHorizontally(tween(SETTINGS_ENTER_MS, easing = FastOutSlowInEasing)) { settingsSlide(it, rtl) },
+        exit = fadeOut(tween(SETTINGS_EXIT_MS, easing = FastOutLinearInEasing)) +
+            slideOutHorizontally(tween(SETTINGS_EXIT_MS, easing = FastOutSlowInEasing)) { settingsSlide(it, rtl) },
     ) {
         SettingsHost(
             page = shownSettingsPage,
@@ -416,11 +428,12 @@ fun CollectionScreen(vm: CollectionViewModel) {
         )
     }
 
-    // The two modal panels animate from the exact control that opened them, over the top bar and status bar.
+    // The two modal panels grow out of the exact control that opened them (container transform), over the top bar and
+    // status bar, and fold back into that same control when closed.
     TopSheet(
         visible = showStats && statsReady,
         title = stringResource(R.string.stats_title),
-        origin = statsOrigin,
+        anchor = statsAnchor,
         onDismiss = { showStats = false },
     ) {
         StatsPanel(
@@ -433,7 +446,7 @@ fun CollectionScreen(vm: CollectionViewModel) {
     TopSheet(
         visible = showFilters && ready,
         title = stringResource(R.string.cd_filter),
-        origin = filterOrigin,
+        anchor = filterAnchor,
         onDismiss = { showFilters = false },
     ) {
         FilterPanel(
@@ -609,6 +622,9 @@ private fun DetailPane(
     }
 }
 
+/** Corner of the app title's ripple; the M3 medium shape (12dp), also the start shape of the stats panel's transform. */
+private val APP_TITLE_CORNER = 12.dp
+
 /** Width of the detail pane on large screens. */
 private val DETAIL_PANE_WIDTH = 400.dp
 
@@ -618,13 +634,21 @@ private val DETAIL_PANE_WIDTH = 400.dp
  * both lines and "View collection stats" as the action.
  */
 @Composable
-private fun AppTitle(subtitle: String?, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun AppTitle(
+    subtitle: String?,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    onAnchor: (SheetAnchor) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val cs = MaterialTheme.colorScheme
     Column(
         modifier
             // The text stays on the bar's 16dp keyline; the ripple gets 8dp of room around it.
             .offset(x = (-8).dp)
-            .clip(MaterialTheme.shapes.medium)
+            // Measured after the offset, so the stats panel grows from exactly the ripple's rounded rectangle.
+            .onGloballyPositioned { onAnchor(SheetAnchor(it.boundsInRoot(), APP_TITLE_CORNER)) }
+            .clip(RoundedCornerShape(APP_TITLE_CORNER))
             .clickable(
                 enabled = enabled,
                 onClickLabel = stringResource(R.string.cd_view_stats),

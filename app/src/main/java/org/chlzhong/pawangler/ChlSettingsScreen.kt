@@ -4,7 +4,16 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -61,10 +70,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.text.DateFormat
 import java.util.Date
@@ -79,6 +91,25 @@ const val AUTHOR_URL = "https://chlzhong.org"
 
 /** Store page of the game the data, pictures and icons come from. */
 const val PARTY_ANIMALS_STEAM_URL = "https://store.steampowered.com/app/1260320/Party_Animals/"
+
+/** Durations of Settings as a whole sliding in from, and back out to, the end edge. */
+internal const val SETTINGS_ENTER_MS = 300
+internal const val SETTINGS_EXIT_MS = 250
+
+/** Horizontal offset for Settings entering from / leaving to the end edge: right in LTR layouts, left in RTL. */
+internal fun settingsSlide(fullWidth: Int, rtl: Boolean): Int = (fullWidth / 8).let { if (rtl) -it else it }
+
+/** Material shared axis X between settings pages. */
+private const val SHARED_AXIS_MS = 300
+private const val SHARED_AXIS_FADE_OUT_MS = 90
+private val SHARED_AXIS_SHIFT = 30.dp
+
+/** How deep a page sits, so moving deeper and coming back slide in opposite directions. */
+private fun settingsDepth(page: String): Int = when (page) {
+    SettingsPage.ROOT -> 0
+    SettingsPage.LICENSES -> 2
+    else -> 1
+}
 
 object SettingsPage {
     const val ROOT = "root"
@@ -166,7 +197,25 @@ fun SettingsHost(
                 )
             },
         ) { padding ->
-            Crossfade(targetState = page, label = "settingsPage", modifier = Modifier.padding(padding)) { p ->
+            // Material shared axis X: going deeper slides in from the end edge, Back slides the page out the way it came.
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            val axisShift = with(LocalDensity.current) { SHARED_AXIS_SHIFT.roundToPx() }
+            AnimatedContent(
+                targetState = page,
+                label = "settingsPage",
+                modifier = Modifier.padding(padding),
+                transitionSpec = {
+                    val forward = settingsDepth(targetState) >= settingsDepth(initialState)
+                    val dir = (if (forward) 1 else -1) * (if (rtl) -1 else 1)
+                    (
+                        fadeIn(tween(SHARED_AXIS_MS - SHARED_AXIS_FADE_OUT_MS, delayMillis = SHARED_AXIS_FADE_OUT_MS, easing = LinearOutSlowInEasing)) +
+                            slideInHorizontally(tween(SHARED_AXIS_MS, easing = FastOutSlowInEasing)) { dir * axisShift }
+                        ) togetherWith (
+                        fadeOut(tween(SHARED_AXIS_FADE_OUT_MS, easing = FastOutLinearInEasing)) +
+                            slideOutHorizontally(tween(SHARED_AXIS_MS, easing = FastOutSlowInEasing)) { -dir * axisShift }
+                        )
+                },
+            ) { p ->
                 if (p == SettingsPage.LICENSES) {
                     LicensesPage()
                 } else {
